@@ -1,0 +1,51 @@
+﻿@model BookShop.Models.Book
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<div class="container my-4">
+    <h2 class="text-danger text-center">Xóa sách</h2>
+    <p class="lead text-center">Bạn có chắc chắn muốn xóa cuốn sách này không?</p>
+
+    <div class="card shadow-sm border-danger col-12 offset-md-2 col-md-8 mt-3">
+        <div class="card-header bg-danger text-white">
+            Thông tin sách
+        </div>
+
+        <img class="card-img-top d-md-none border-bottom" src="@Url.Content(Model.CoverImageUrl)" alt="@Model.CoverImageUrl">
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Price)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Price)</dd>
+                <dt class="col-sm-3 d-none d-md-block">@Html.DisplayNameFor(model => model.CoverImageUrl)</dt>
+                <dd class="col-sm-9 d-none d-md-block">
+                    <img src="@Url.Content(Model.CoverImageUrl)" class="border rounded-2 shadow-sm" alt="@Model.CoverImageUrl" />
+                </dd>
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PublicationDate)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.PublicationDate)</dd>
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedAt)</dd>
+            </dl>
+
+            @using (Html.BeginForm("SoftDelete", "Book", FormMethod.Post))
+            {
+                <input type="hidden" name="id" value="@Model.Id"/>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-outline-danger w-100" style="font-size: 17px">
+                            <i class="fa-solid fa-trash-can"></i> Xóa
+                        </button>
+                    </div>
+
+                    <div class="col-md-6 mt-2 mt-md-0" style="font-size: 17px">
+                        @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-outline-secondary w-100" })
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

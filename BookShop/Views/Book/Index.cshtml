@@ -1,0 +1,50 @@
+﻿@model List<BookShop.Models.Book>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<h2 class="text-center my-3">Danh sách sản phẩm</h2>
+
+<div class="row mb-3">
+    <div class="col p-0">
+        @Html.ActionLink("Thêm sách mới", "Create", "Book", null, new { @class = "btn btn-primary" })
+    </div>
+    <div class="col"></div>
+</div>
+
+
+<div class="row mb-3">
+    <table class="table col-12 mx-auto">
+        <thead>
+            <tr>
+                <th class="text-center col-2">@Html.DisplayNameFor(model => model.First().Id)</th>
+                <th class="text-center col-2">@Html.DisplayNameFor(model => model.First().Name)</th>
+                <th class="text-center col-2">@Html.DisplayNameFor(model => model.First().Price)</th>
+                <th class="text-center col-2">@Html.DisplayNameFor(model => model.First().CoverImageUrl)</th>
+                <th class="text-center col-2">@Html.DisplayNameFor(model => model.First().PublicationDate)</th>
+                <th class="text-center col-2">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td valign="middle" class="text-center col-2">@Html.DisplayFor(model => book.Id)</td>
+                    <td valign="middle" class="text-center col-2">@Html.DisplayFor(model => book.Name)</td>
+                    <td valign="middle" class="text-center col-2">@Html.DisplayFor(model => book.Price)</td>
+                    <td valign="middle" class="text-center col-2">
+                        <img src="@Url.Content(book.CoverImageUrl)" width="200" class="m-2" alt="(@book.Id).jpg" />
+                    </td>
+                    <td valign="middle" class="text-center col-2">@Html.DisplayFor(model => book.PublicationDate)</td>
+                    <td valign="middle" class="text-center col-2">
+                        @Html.ActionLink("Chỉnh sửa", "Update", "Book", new { id = book.Id }, new { @class = "btn btn-warning" })
+                        @Html.ActionLink("Xóa", "Delete", "Book", new { id = book.Id }, new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+

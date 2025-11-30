@@ -1,0 +1,143 @@
+﻿@using System.Configuration;
+@model BookShop.Models.DTOs.BookDto
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    string API_URL = ConfigurationManager.AppSettings["API_URL"];
+}
+
+<div class="container">
+    <div class="row mt-3">
+        <div class="col-12 col-lg-5">
+            <div class="rounded shadow-sm p-3 w-100 h-100" style="border: 1px solid #eaeaea">
+                <h3 class="text-center mb-3">Thêm Sách Mới</h3>
+                @using (Html.BeginForm("Create", "Book", FormMethod.Post, new { 
+                    enctype = "multipart/form-data", id = "createForm" 
+                }))
+                {
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="col-form-label fw-bold">@Html.DisplayNameFor(m => m.Name)</label>
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control shadow-none", placeholder = "Nhập tên sách" })
+                            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="col-form-label fw-bold">@Html.DisplayNameFor(m => m.Price)</label>
+                            @Html.TextBoxFor(m => m.Price, new { @class = "form-control shadow-none", placeholder = "Nhập đơn giá" })
+                            @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="col-form-label fw-bold">@Html.DisplayNameFor(m => m.Description)</label>
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control shadow-none h-auto", placeholder = "Nhập mô tả", rows = "4" })
+                            @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="col-form-label fw-bold">@Html.DisplayNameFor(m => m.ImageFile)</label>
+                            @Html.TextBoxFor(m => m.ImageFile, new { @class = "form-control shadow-none", type = "file", accept = ".jpg,.jpeg,.png" })
+                            @Html.ValidationMessageFor(m => m.ImageFile, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="col-form-label fw-bold">Ngày xuất bản</label>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    @Html.TextBoxFor(m => m.Day, new { @class = "form-control shadow-none", type = "number", placeholder = "Ngày", min = 1, max = 31 })
+                                </div>
+                                <div class="col-md-4 mt-2 mt-md-0">
+                                    <select class="form-control shadow-none" name="Month">
+                                        @for (int i = 1; i <= 12; i++)
+                                        {
+                                            <option value="@i">tháng @i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mt-2 mt-md-0">
+                                    @Html.TextBoxFor(m => m.Year, new { @class = "form-control shadow-none", type = "number", placeholder = "Năm", min = 1900 })
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                @Html.ValidationMessageFor(m => m.Day, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="row">
+                                @Html.ValidationMessageFor(m => m.Month, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="row">
+                                @Html.ValidationMessageFor(m => m.Year, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary col-12">
+                                Thêm vào danh sách chờ
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-12 col-lg-7">
+            <div id="pending-container">
+                @Html.Partial("_PendingBooks", null)
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Script {
+    <script>
+        $(document).ready(function () {
+            toastr.options = {
+                "positionClass": "toast-bottom-right",
+            }
+
+            async function renderPendingTable(response) {
+                const pendingContainer = $("#pending-container")[0];
+                const pendingBooksHtml = await response.text();
+                pendingContainer.innerHTML = pendingBooksHtml;
+            }
+
+            $("#createForm").on("submit", async function (e) {
+                e.preventDefault();
+                const action = $(this).attr("action");
+                const form = $("#createForm")[0];
+                const formData = new FormData(form);
+                const response = await fetch(`@API_URL${action}`, {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (response.status === 200) {
+                    await renderPendingTable(response);
+                }
+                else {
+                    const data = await response.json();
+                    toastr.error(data.message, 'Lỗi');
+                }
+            });
+
+            $(document).on("click", ".deletePending", async function () {
+                const element = $(this)[0];
+                const action = "/Book/RemoveFromPending";
+                const id = $(this).attr("data-book-id");
+                const response = await fetch(`@API_URL${action}/${id}`, {
+                    method: "POST",
+                });
+
+                if (response.status === 200) {
+                    await renderPendingTable(response);
+                }
+            });
+        });
+    </script>
+}

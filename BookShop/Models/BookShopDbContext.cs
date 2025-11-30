@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Data.Entity;
+
+namespace BookShop.Models
+{
+    public class BookShopDbContext: DbContext
+    {
+        public BookShopDbContext(): base("BookShopCS") { }
+
+        public DbSet<Book> books { get; set; }
+    }
+}

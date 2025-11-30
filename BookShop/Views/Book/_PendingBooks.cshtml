@@ -1,0 +1,136 @@
+﻿@model List<BookShop.Models.Book>
+@{
+    Layout = null;
+}
+
+<style>
+    .book-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .book-table {
+        min-width: 600px;
+    }
+
+    @@media (max-width: 768px) {
+        .book-table {
+            min-width: 100%;
+        }
+
+            .book-table thead {
+                display: none;
+            }
+
+            .book-table tbody tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 1px solid #dee2e6;
+                border-radius: 0.25rem;
+                background-color: #fff;
+            }
+
+            .book-table tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.75rem;
+                border: none;
+                border-bottom: 1px solid #dee2e6;
+                text-align: right !important;
+            }
+
+                .book-table tbody td:last-child {
+                    border-bottom: none;
+                }
+
+                .book-table tbody td::before {
+                    content: attr(data-label);
+                    font-weight: bold;
+                    text-align: left;
+                    margin-right: 1rem;
+                    flex: 0 0 40%;
+                }
+
+                .book-table tbody td img {
+                    max-width: 80px;
+                    height: auto;
+                }
+
+                .book-table tbody td .btn {
+                    width: auto !important;
+                    padding: 0.375rem 0.75rem;
+                }
+
+        .empty-message {
+            display: block !important;
+            text-align: center;
+            padding: 2rem;
+        }
+    }
+</style>
+
+<div class="book-table-wrapper mt-2">
+    @if (Model != null && Model.Any())
+    {
+        <table class="table book-table w-100">
+            <thead class="bg-secondary">
+                <tr>
+                    <th class="text-center fw-bold">@Html.DisplayNameFor(m => m[0].Name)</th>
+                    <th class="text-center fw-bold">@Html.DisplayNameFor(m => m[0].Price)</th>
+                    <th class="text-center fw-bold">@Html.DisplayNameFor(m => m[0].CoverImageUrl)</th>
+                    <th class="text-center fw-bold">@Html.DisplayNameFor(m => m[0].PublicationDate)</th>
+                    <th class="text-center fw-bold">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr>
+                        <td class="text-center" valign="middle" data-label="Tên sách">
+                            @Html.DisplayFor(m => book.Name)
+                        </td>
+                        <td class="text-center" valign="middle" data-label="Giá">
+                            @Html.DisplayFor(m => book.Price)
+                        </td>
+                        <td class="text-center" valign="middle" data-label="Hình ảnh">
+                            <img src="@Url.Content(book.CoverImageUrl)" width="100" alt="@book.Name" class="img-fluid" />
+                        </td>
+                        <td class="text-center" valign="middle" data-label="Ngày xuất bản">
+                            @Html.DisplayFor(m => book.PublicationDate)
+                        </td>
+                        <td class="text-center" valign="middle" data-label="Thao tác">
+                            <button class="btn btn-danger w-100 deletePending" data-book-id="@Model.IndexOf(book)">Xóa</button>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="5">
+                        @Html.ActionLink("Lưu toàn bộ", "SaveAllBooks", "Book", null, new { @class = "btn btn-primary" })
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <table class="table book-table w-100">
+            <thead class="bg-secondary">
+                <tr>
+                    <th class="text-center fw-bold">Tên sách</th>
+                    <th class="text-center fw-bold">Giá</th>
+                    <th class="text-center fw-bold">Hình ảnh</th>
+                    <th class="text-center fw-bold">Ngày xuất bản</th>
+                    <th class="text-center fw-bold">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-center empty-message" colspan="5" valign="middle">
+                        Chưa có sách được thêm
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    }
+</div>

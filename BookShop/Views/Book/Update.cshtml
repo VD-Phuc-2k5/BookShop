@@ -1,0 +1,119 @@
+﻿@model BookShop.Models.Book
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 col-md-10 mx-auto mt-4 rounded border p-3 shadow-sm">
+        <h3 class="text-center mb-4">Cập nhật thông tin sách</h3>
+        @using (Html.BeginForm("Update", "Book", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="row mb-2">
+                <div class="col-md-3">
+                    <label class="col-form-label fw-bold">Mã sách</label>
+                </div>
+                <div class="col-md-9">
+                    <input class="form-control" name="Id" readonly value="@Model.Id" />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    @Html.LabelFor(model => model.Name, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", placeholder = "Nhập tên sách" })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    @Html.LabelFor(model => model.Price, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.TextBoxFor(model => model.Price, new { @class = "form-control", placeholder = "Nhập đơn giá" })
+                    @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    @Html.LabelFor(model => model.Description, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = "3", placeholder = "Nhập mô tả" })
+                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    @Html.LabelFor(m => m.CoverImageUrl, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    <input name="ImageFile" type="file" accept=".jpg,.jpeg,.png" class="form-control mb-2" />
+                    @Html.ValidationMessageFor(m => m.CoverImageUrl, "", new { @class = "text-danger d-block" })
+                    <div class="mt-2">
+                        <p class="text-muted small mb-1">Ảnh hiện tại:</p>
+                        <picture>
+                            <source srcset="@Url.Content(Model.CoverImageUrl)" type="image/svg+xml">
+                            <img src="@Url.Content(Model.CoverImageUrl)" class="img-fluid img-thumbnail" style="max-width: 200px;" alt="@Model.Name">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    <label class="col-form-label fw-bold">Ngày xuất bản</label>
+                </div>
+                <div class="col-12 col-md-9">
+                    <div class="row g-2">
+                        <div class="col-12 col-md-4">
+                            <input name="Day" type="number" class="form-control" placeholder="Ngày" value="@Model.PublicationDate.Value.Day" />
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <select name="Month" class="form-control">
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    if (i == Model.PublicationDate.Value.Month)
+                                    {
+                                        <option value="@i" selected>Tháng @i</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@i">Tháng @i</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <input name="Year" type="number" class="form-control" placeholder="Năm" value="@Model.PublicationDate.Value.Year" />
+                        </div>
+                    </div>
+                    @Html.ValidationMessageFor(m => m.PublicationDate, "", new { @class = "text-danger d-block mt-1" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    <label class="col-form-label fw-bold">Ngày tạo</label>
+                </div>
+                <div class="col-12 col-md-9">
+                    <input class="form-control" readonly value="@Html.DisplayFor(m => m.CreatedAt)" />
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                    <button class="btn btn-secondary w-100" type="submit">Cập nhật sách</button>
+                </div>
+                <div class="col-12 col-md-6">
+                    @Html.ActionLink("Hủy", "Index", "Book", null, new { @class = "btn btn-outline-secondary text-decoration-none w-100" })
+                </div>
+            </div>
+        }
+    </div>
+</div>

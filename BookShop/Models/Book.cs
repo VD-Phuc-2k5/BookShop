@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ComponentModel.DataAnnotations;
+
+namespace BookShop.Models
+{
+    public class Book
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Tên sách không được để trống")]
+        [MaxLength(100, ErrorMessage = "Tên sách tối đa chỉ có 100 ký tự")]
+        [Display(Name = "Tên sách")]
+        public string Name { get; set; } = "";
+
+        [Required(ErrorMessage = "Giá sách không được để trống")]
+        [Range(0, double.MaxValue, ErrorMessage = "Giá sách phải là số và lớn hơn hoặc bằng 0")]
+        [DisplayFormat(DataFormatString = "{0:C}")]
+        [Display(Name = "Đơn giá")]
+        public double Price { get; set; }
+
+        [Display(Name = "Mô tả")]
+        public string Description { get; set; } = "";
+
+        [Required(ErrorMessage = "Ảnh bìa không hợp lệ")]
+        [Display(Name = "Ảnh bìa")]
+        public string CoverImageUrl { get; set; }
+
+        [Required(ErrorMessage = "Ngày xuất bản không hợp lệ")]
+        [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}")]
+        [Display(Name = "Ngày xuất bản")]
+        public DateTime? PublicationDate { get; set; }
+
+        [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}")]
+        [Display(Name = "Ngày tạo")]
+        public DateTime CreatedAt { get; set; }
+
+        public bool IsDeleted { get; set; } = false;
+        public DateTime? DeletedAt { get; set; } = null;
+    }
+}
