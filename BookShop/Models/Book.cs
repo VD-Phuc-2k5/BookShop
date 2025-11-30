@@ -25,16 +25,20 @@ namespace BookShop.Models
         [Display(Name = "Mô tả")]
         public string Description { get; set; } = "";
 
+        [Required(ErrorMessage = "Ảnh bìa không hợp lệ")]
         [Display(Name = "Ảnh bìa")]
         public string CoverImageUrl { get; set; }
 
-        [Required(ErrorMessage = "Ngày xuất bản không được để trống")]
+        [Required(ErrorMessage = "Ngày xuất bản không hợp lệ")]
         [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}")]
         [Display(Name = "Ngày xuất bản")]
-        public DateTime PublicationDate { get; set; }
+        public DateTime? PublicationDate { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}")]
         [Display(Name = "Ngày tạo")]
         public DateTime CreatedAt { get; set; }
+
+        public bool IsDeleted { get; set; } = false;
+        public DateTime? DeletedAt { get; set; } = null;
     }
 }

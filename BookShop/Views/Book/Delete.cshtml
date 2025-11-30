@@ -31,7 +31,7 @@
                 <dd class="col-sm-9">@Html.DisplayFor(model => model.CreatedAt)</dd>
             </dl>
 
-            @using (Html.BeginForm("DeleteBook", "Book", FormMethod.Post))
+            @using (Html.BeginForm("SoftDelete", "Book", FormMethod.Post))
             {
                 <input type="hidden" name="id" value="@Model.Id"/>
                 <div class="row mt-4">
