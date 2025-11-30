@@ -1,13 +1,12 @@
 ﻿@using System.Configuration;
 @model BookShop.Models.DTOs.BookDto
 @{
-    ViewBag.Title = "Create";
-    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    ViewBag.Title = "Thêm sách mới";
     string API_URL = ConfigurationManager.AppSettings["API_URL"];
 }
 
 <div class="container">
-    <div class="row mt-3">
+    <div class="row">
         <div class="col-12 col-lg-5">
             <div class="rounded shadow-sm p-3 w-100 h-100" style="border: 1px solid #eaeaea">
                 <h3 class="text-center mb-3">Thêm Sách Mới</h3>
@@ -78,9 +77,13 @@
                     </div>
                     <div class="row mt-3">
                         <div class="col-12">
-                            <button type="submit" class="btn btn-primary col-12">
+                            <button type="submit" class="btn btn-primary w-100 py-2">
                                 Thêm vào danh sách chờ
                             </button>
+                        </div>
+
+                        <div class="col-12 mt-2">
+                            @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-outline-secondary w-100" })
                         </div>
                     </div>
                 }
@@ -94,13 +97,9 @@
     </div>
 </div>
 
-@section Script {
+@section Scripts {
     <script>
         $(document).ready(function () {
-            toastr.options = {
-                "positionClass": "toast-bottom-right",
-            }
-
             async function renderPendingTable(response) {
                 const pendingContainer = $("#pending-container")[0];
                 const pendingBooksHtml = await response.text();

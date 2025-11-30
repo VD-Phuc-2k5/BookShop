@@ -1,14 +1,10 @@
 ﻿@model BookShop.Models.Book
 @{
-    ViewBag.Title = "Delete";
-    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    ViewBag.Title = "Xóa sách";
 }
 
-<div class="container my-4">
-    <h2 class="text-danger text-center">Xóa sách</h2>
-    <p class="lead text-center">Bạn có chắc chắn muốn xóa cuốn sách này không?</p>
-
-    <div class="card shadow-sm border-danger col-12 offset-md-2 col-md-8 mt-3">
+<div class="container">
+    <div class="card shadow-sm border-danger col-12 offset-lg-2 col-lg-8">
         <div class="card-header bg-danger text-white">
             Thông tin sách
         </div>
@@ -23,7 +19,7 @@
                 <dd class="col-sm-9">@Html.DisplayFor(model => model.Price)</dd>
                 <dt class="col-sm-3 d-none d-md-block">@Html.DisplayNameFor(model => model.CoverImageUrl)</dt>
                 <dd class="col-sm-9 d-none d-md-block">
-                    <img src="@Url.Content(Model.CoverImageUrl)" class="border rounded-2 shadow-sm" alt="@Model.CoverImageUrl" />
+                    <img src="@Url.Content(Model.CoverImageUrl)" class="border col-6 rounded-2 shadow-sm" alt="@Model.CoverImageUrl" />
                 </dd>
                 <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PublicationDate)</dt>
                 <dd class="col-sm-9">@Html.DisplayFor(model => model.PublicationDate)</dd>

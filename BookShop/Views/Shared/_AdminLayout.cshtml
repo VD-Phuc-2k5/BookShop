@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - BookShop Admin</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+          integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="~/Styles/adminlayout.css" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <aside class="col-md-2 p-0 admin-sidebar" id="sidebar">
+                <div class="col-12 sidebar-header">
+                    <a id="home-link" href="@Url.Action("Index", "Home")" class="sidebar-logo">
+                        <i class="fa-solid fa-book"></i> BookShop
+                    </a>
+                </div>
+
+                <nav class="col-12 p-0">
+                    <ul class="col-12 p-0 sidebar-menu">
+                        <li class="menu-item">
+                            <a href="@Url.Action("Index", "Book")"
+                               class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "Index" && ViewContext.RouteData.Values["Controller"].ToString() == "Book" ? "active" : "")">
+                                <span class="menu-icon">
+                                    <i class="fa-solid fa-book"></i>
+                                </span>
+                                <span class="menu-text">Quản lý sách</span>
+                            </a>
+                        </li>
+
+                        <li class="menu-item">
+                            <a href="@Url.Action("Index", "Category")" class="menu-link">
+                                <span class="menu-icon">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </span>
+                                <span class="menu-text">Quản lý thể loại</span>
+                            </a>
+                        </li>
+
+                        <li class="menu-item">
+                            <a href="@Url.Action("Index", "Author")" class="menu-link">
+                                <span class="menu-icon">
+                                    <i class="fa-solid fa-user-pen"></i>
+                                </span>
+                                <span class="menu-text">Quản lý tác giả</span>
+                            </a>
+                        </li>
+
+                        <li class="menu-item">
+                            <a href="@Url.Action("Index", "Order")" class="menu-link">
+                                <span class="menu-icon">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </span>
+                                <span class="menu-text">Quản lý đơn hàng</span>
+                            </a>
+                        </li>
+
+                        <li class="menu-item">
+                            <a href="@Url.Action("Trash", "Book")"
+                               class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "Trash" ? "active" : "")">
+                                <span class="menu-icon">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </span>
+                                <span class="menu-text">Thùng rác</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <div  class="p-0" id="mainContentWrap">
+                <!-- Navbar -->
+                <nav class="navbar admin-navbar w-100" id="navbar">
+                    <div class="container-fluid">
+                        <button class="btn btn-link d-md-none text-white p-0" id="mobileSidebarToggle">
+                            <i class="fa-solid fa-bars fa-lg"></i>
+                        </button>
+
+                        <span class="navbar-brand mb-0">@ViewBag.Title</span>
+
+                        <div class="dropdown">
+                            <div class="user-dropdown" data-bs-toggle="dropdown">
+                                <div class="user-avatar">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div class="d-none d-md-block">
+                                    <div class="fw-semibold">Admin</div>
+                                    <small class="opacity-75">Administrator</small>
+                                </div>
+                                <i class="fa-solid fa-chevron-down d-none d-md-block ms-2"></i>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">
+                                        <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+
+                <main class="container-fluid py-3" id="mainContent">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+
+        <!-- Mobile Overlay -->
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+    </div>
+
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            const sidebar = $('#sidebar');
+            const mobileOverlay = $('#mobileOverlay');
+
+            // Mobile sidebar toggle
+            $('#mobileSidebarToggle').on('click', function () {
+                sidebar.toggleClass('show');
+                mobileOverlay.toggleClass('show');
+            });
+
+            // Close sidebar when clicking overlay
+            mobileOverlay.on('click', function () {
+                sidebar.removeClass('show');
+                mobileOverlay.removeClass('show');
+            });
+
+            // Configure toastr
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-bottom-right",
+                "timeOut": "3000"
+            };
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

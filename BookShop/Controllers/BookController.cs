@@ -13,6 +13,7 @@ using System.Web.Services.Description;
 using BookShop.Models;
 using BookShop.Models.CustomBinder;
 using BookShop.Models.DTOs;
+using BookShop.Models.ViewModels;
 
 namespace BookShop.Controllers
 {
@@ -30,11 +31,69 @@ namespace BookShop.Controllers
             }
         }
 
-        public ActionResult Index()
+        public ActionResult Index(string searchTerm = "", string sortBy = "date_new", int page = 1, int pageSize = 8)
         {
-            List<Book> books = db.books.Where(r => r.IsDeleted == false)
-                                 .OrderByDescending(row => row.CreatedAt).ToList();
-            return View(books);
+            // Query base
+            var query = db.books.Where(r => r.IsDeleted == false);
+
+            // Search functionality
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                searchTerm = searchTerm.Trim().ToLower();
+                query = query.Where(b => b.Name.ToLower().Contains(searchTerm));
+            }
+
+            // Sorting functionality
+            switch (sortBy)
+            {
+                case "name":
+                    query = query.OrderBy(b => b.Name);
+                    break;
+                case "price_asc":
+                    query = query.OrderBy(b => b.Price);
+                    break;
+                case "price_desc":
+                    query = query.OrderByDescending(b => b.Price);
+                    break;
+                case "date_old":
+                    query = query.OrderBy(b => b.CreatedAt);
+                    break;
+                case "date_new":
+                default:
+                    query = query.OrderByDescending(b => b.CreatedAt);
+                    break;
+            }
+
+            // Get total items for pagination
+            int totalItems = query.Count();
+
+            // Pagination
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+            page = Math.Max(1, Math.Min(page, totalPages > 0 ? totalPages : 1));
+
+            var books = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Create ViewModel
+            var viewModel = new BookIndex
+            {
+                Books = books,
+                CurrentPage = page,
+                TotalPages = totalPages,
+                PageSize = pageSize,
+                TotalItems = totalItems,
+                SearchTerm = searchTerm,
+                SortBy = sortBy
+            };
+
+            // Pass data to ViewBag for form retention
+            ViewBag.SearchTerm = searchTerm;
+            ViewBag.SortBy = sortBy;
+            ViewBag.PageSize = pageSize;
+
+            return View(viewModel);
         }
 
         private ActionResult PendingBooks(Book book)
@@ -61,10 +120,10 @@ namespace BookShop.Controllers
         [HttpPost]
         public ActionResult Create([ModelBinder(typeof(BinderBook))] Book book)
         {
-            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null)
+            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null || book.Price <= 0)
             {
                 Response.StatusCode = 400;
-                return Json(new { message =  "Thông tin cung cấp không hợp lệ!" });
+                return Json(new { message = "Thông tin cung cấp không hợp lệ!" });
             }
             ModelState.Clear();
             return PendingBooks(book);

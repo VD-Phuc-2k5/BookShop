@@ -1,0 +1,248 @@
+﻿:root {
+    --sidebar-width: 250px;
+    --navbar-height: 80px;
+}
+
+body {
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Navbar */
+.admin-navbar {
+    height: var(--navbar-height);
+    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+}
+
+.admin-navbar .navbar-brand {
+    color: white;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    height: 100vh;
+    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    transition: all 0.3s ease;
+    overflow-x: hidden;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1030;
+}
+
+.sidebar-header {
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    background: rgba(0,0,0,0.2);
+    padding: 0 24px;
+}
+
+.sidebar-logo {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+    text-decoration: none;
+}
+
+.sidebar-logo:hover {
+    color: #e0e0e0;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+}
+
+.sidebar-menu .menu-item {
+    margin: 0.25rem 0;
+}
+
+.sidebar-menu .menu-link {
+    display: flex;
+    align-items: center;
+    padding: 0.875rem 1.5rem;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.sidebar-menu .menu-link:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.sidebar-menu .menu-link.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border-left: 4px solid #667eea;
+}
+
+.sidebar-menu .menu-icon {
+    width: 24px;
+    margin-right: 1rem;
+    text-align: center;
+    font-size: 1.125rem;
+}
+
+.sidebar-menu .menu-text {
+    transition: opacity 0.3s ease;
+}
+
+/* Main Content */
+.admin-content {
+    margin-top: var(--navbar-height);
+    transition: margin-left 0.3s ease;
+    min-height: calc(100vh - var(--navbar-height));
+    background: #ffffff;
+}
+
+/* User Dropdown */
+.user-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: white;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.user-dropdown:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #667eea;
+    font-weight: 600;
+}
+
+#mainContent {
+    height: calc(100vh - var(--navbar-height));
+    overflow-y: auto;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1025;
+}
+
+.mobile-overlay.show {
+    display: block;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 767.98px) {
+    /* Hide sidebar by default on mobile */
+    .admin-sidebar {
+        transform: translateX(-100%);
+        width: 280px !important;
+    }
+
+    #mainContentWrap {
+        width: 100vw;
+        margin-left: 0;
+    }
+
+    /* Show sidebar when toggle */
+    .admin-sidebar.show {
+        transform: translateX(0);
+    }
+
+    /* Adjust navbar for mobile */
+    .admin-navbar {
+        width: 100% !important;
+    }
+
+    /* Full width content on mobile */
+    .admin-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Adjust padding for mobile */
+    #mainContent {
+        padding: 1rem !important;
+    }
+
+    /* Show mobile toggle button */
+    #mobileSidebarToggle {
+        display: block !important;
+    }
+}
+
+/* Desktop view */
+@media (min-width: 768px) {
+    /* Fixed sidebar on desktop */
+    .admin-sidebar {
+        width: var(--sidebar-width);
+        transform: translateX(0);
+    }
+
+    /* Hide mobile toggle on desktop */
+    #mobileSidebarToggle {
+        display: none !important;
+    }
+
+    /* Hide overlay on desktop */
+    .mobile-overlay {
+        display: none !important;
+    }
+
+    #mainContentWrap {
+        width: calc(100vw - var(--sidebar-width));
+        margin-left: var(--sidebar-width);
+    }
+
+}
+
+/* Breadcrumb */
+.admin-breadcrumb {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Scrollbar styling */
+#mainContent::-webkit-scrollbar {
+    width: 8px;
+}
+
+#mainContent::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+#mainContent::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+#mainContent::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
