@@ -1,11 +1,10 @@
 ﻿@model BookShop.Models.Book
 @{
-    ViewBag.Title = "Update";
-    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    ViewBag.Title = "Cập nhật thông tin sách";
 }
 
 <div class="row">
-    <div class="col-12 col-md-10 mx-auto mt-4 rounded border p-3 shadow-sm">
+    <div class="col-12 col-md-10 mx-auto rounded border p-3 shadow-sm">
         <h3 class="text-center mb-4">Cập nhật thông tin sách</h3>
         @using (Html.BeginForm("Update", "Book", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {

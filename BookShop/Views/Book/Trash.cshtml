@@ -1,7 +1,6 @@
 ﻿@model List<BookShop.Models.Book>
 @{
-    ViewBag.Title = "Trash";
-    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    ViewBag.Title = "Thùng rác";
 }
 
 <style>
@@ -17,8 +16,12 @@
 
 @if (!Model.Any())
 {
-    <div class="alert alert-info">
-        Không có cuốn sách nào trong thùng rác.
+    <div class="container-fluid">
+        <img src="~/Images/empty.jpg"
+             alt="Empty Trash"
+             class="img-fluid offset-4 col-4"
+        />
+        <h5 class="col-12 text-muted text-center">Không có cuốn sách nào trong thùng rác.</h5>
     </div>
 }
 else
