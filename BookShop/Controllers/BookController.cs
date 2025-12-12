@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Razor.Generator;
@@ -368,6 +369,16 @@ namespace BookShop.Controllers
             db.SaveChanges();
 
             return RedirectToAction("Trash");
+        }
+
+        public ActionResult Detail(int id = 0)
+        {
+            Book book = db.books.Where(r => r.Id == id).FirstOrDefault();
+            if (book == null)
+            {
+                return RedirectToAction("Index");
+            }
+            return View(book);
         }
     }
 }

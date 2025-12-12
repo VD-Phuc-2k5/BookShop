@@ -1,0 +1,136 @@
+﻿@model BookShop.Models.Book
+
+<style>
+    :root {
+        --text-dark: #222;
+        --bg-light: #fff;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+    }
+
+    .detail-container {
+        max-width: 1200px;
+        margin: 25px auto;
+        padding: 30px;
+        background: var(--bg-light);
+        border-radius: 6px;
+        display: flex;
+        gap: 50px;
+    }
+
+    .detail-left img {
+        width: 420px;
+        border-radius: 6px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    }
+
+    .detail-right {
+        flex: 1;
+    }
+
+    .book-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--text-dark);
+    }
+
+    .meta {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 6px;
+    }
+
+    .meta b {
+        color: #111;
+    }
+
+    .price-section {
+        background: #f9f9f9;
+        padding: 18px 20px;
+        border-radius: 6px;
+        margin: 20px 0;
+        border: 1px solid #eee;
+    }
+
+    .new-price {
+        font-size: 32px;
+        font-weight: bold;
+        color: var(--primary);
+    }
+
+    .quantity-area {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .quantity-area input {
+        width: 70px;
+        padding: 8px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+
+    .btn-cart {
+        background: var(--primary);
+        padding: 12px 32px;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-cart:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="detail-container">
+    <div class="detail-left">
+        <img src="@Url.Content(Model.CoverImageUrl)" alt="@Model.Name" />
+    </div>
+    <div class="detail-right">
+        <div class="book-title">@Model.Name</div>
+        <div class="meta">Thể loại: <b>@Model.Genre.Name</b></div>
+        <div class="meta">
+            Tác giả:
+            <b>
+                @(
+                    Model.BookAuthors != null && Model.BookAuthors.Any()
+                    ? string.Join(", ", Model.BookAuthors.Select(a => a.Author.Name))
+                    : "Đang cập nhật"
+                )
+            </b>
+        </div>
+        <div class="meta">
+            Ngày xuất bản:
+            <b>@Html.DisplayFor(m => m.PublicationDate)</b>
+        </div>
+        <div style="margin-top: 20px;">
+            <div style="font-size: 15px; color:#555; margin-bottom:5px;">Mô tả:</div>
+            <div class="flex align-middle" style="background:#fafafa; padding:15px; border-radius:6px; border:1px solid #eee; ">
+                @(
+                    string.IsNullOrWhiteSpace(Model.Description)
+                    ? "Không có mô tả"
+                    : Model.Description
+                )
+            </div>
+        </div>
+        <div class="price-section">
+            <span class="new-price">@String.Format("{0:N0} đ", Model.Price)</span>
+        </div>
+        <div class="quantity-area">
+            <span>Số lượng:</span>
+            <input type="number" value="1" min="1" />
+        </div>
+    </div>
+</div>
