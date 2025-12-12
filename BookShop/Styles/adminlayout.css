@@ -1,23 +1,39 @@
 ﻿:root {
     --sidebar-width: 250px;
     --navbar-height: 80px;
+    --primary-color: #5CD799;
+    --secondary-color: #ffffff;
+    --text-primary-color: #253237;
 }
 
 body {
     overflow: hidden;
-    background: #ffffff;
+    background: var(--secondary-color);
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    transition: 0.2s ease-in-out;
+}
+
+.primary-btn:hover, .primary-btn:focus {
+    background: var(--primary-color);
+    opacity: 0.8;
+    color: #ffffff;
 }
 
 /* Navbar */
 .admin-navbar {
     height: var(--navbar-height);
-    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: var(--secondary-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     transition: left 0.3s ease;
 }
 
 .admin-navbar .navbar-brand {
-    color: white;
+    color: var(--text-primary-color);
     font-weight: 600;
     font-size: 1.25rem;
 }
@@ -25,7 +41,7 @@ body {
 /* Sidebar */
 .admin-sidebar {
     height: 100vh;
-    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    background: var(--secondary-color);
     transition: all 0.3s ease;
     overflow-x: hidden;
     box-shadow: 2px 0 5px rgba(0,0,0,0.1);
@@ -39,7 +55,7 @@ body {
     height: var(--navbar-height);
     display: flex;
     align-items: center;
-    background: rgba(0,0,0,0.2);
+    background: var(--primary-color);
     padding: 0 24px;
 }
 
@@ -70,21 +86,21 @@ body {
     display: flex;
     align-items: center;
     padding: 0.875rem 1.5rem;
-    color: rgba(255,255,255,0.8);
+    color: var(--text-primary-color);
     text-decoration: none;
     transition: all 0.3s ease;
     white-space: nowrap;
 }
 
 .sidebar-menu .menu-link:hover {
-    background: rgba(255,255,255,0.1);
+    background: var(--primary-color);
     color: white;
 }
 
 .sidebar-menu .menu-link.active {
     background: rgba(255,255,255,0.15);
-    color: white;
-    border-left: 4px solid #667eea;
+    color: var(--primary-color);
+    border-left: 4px solid var(--primary-color);
 }
 
 .sidebar-menu .menu-icon {
@@ -99,6 +115,10 @@ body {
 }
 
 /* Main Content */
+#mobileSidebarToggle {
+    color: var(--text-primary-color);
+}
+
 .admin-content {
     margin-top: var(--navbar-height);
     transition: margin-left 0.3s ease;
@@ -111,7 +131,7 @@ body {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    color: white;
+    color: var(--text-primary-color);
     cursor: pointer;
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
@@ -126,11 +146,11 @@ body {
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    background: white;
+    background: var(--text-primary-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #667eea;
+    color: white;
     font-weight: 600;
 }
 

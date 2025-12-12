@@ -1,0 +1,44 @@
+﻿@model BookShop.Models.Genre
+@{
+    ViewBag.Title = "Xóa thể loại";
+}
+
+<div class="container">
+    <div class="card shadow-sm border-danger col-12 offset-lg-3 col-lg-6">
+        <div class="card-header bg-danger text-white">
+            Thông tin thể loại
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+                @if (Model.Description != null)
+                {
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+                }
+                else
+                {
+                    <dd class="col-sm-9">không có mô tả cho thể loại này</dd>
+                }
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                <input type="hidden" name="id" value="@Model.Id" />
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-outline-danger w-100" style="font-size: 17px">
+                            <i class="fa-solid fa-trash-can"></i> Xóa
+                        </button>
+                    </div>
+
+                    <div class="col-md-6 mt-2 mt-md-0" style="font-size: 17px">
+                        @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-outline-secondary w-100" })
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

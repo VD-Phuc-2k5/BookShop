@@ -13,7 +13,7 @@
                     <label class="col-form-label fw-bold">Mã sách</label>
                 </div>
                 <div class="col-md-9">
-                    <input class="form-control" name="Id" readonly value="@Model.Id" />
+                    <input class="form-control shadow-none" name="Id" readonly value="@Model.Id" />
                 </div>
             </div>
 
@@ -22,7 +22,7 @@
                     @Html.LabelFor(model => model.Name, new { @class = "col-form-label fw-bold" })
                 </div>
                 <div class="col-12 col-md-9">
-                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", placeholder = "Nhập tên sách" })
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control shadow-none", placeholder = "Nhập tên sách" })
                     @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
                 </div>
             </div>
@@ -32,7 +32,7 @@
                     @Html.LabelFor(model => model.Price, new { @class = "col-form-label fw-bold" })
                 </div>
                 <div class="col-12 col-md-9">
-                    @Html.TextBoxFor(model => model.Price, new { @class = "form-control", placeholder = "Nhập đơn giá" })
+                    @Html.TextBoxFor(model => model.Price, new { @class = "form-control shadow-none", placeholder = "Nhập đơn giá" })
                     @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
                 </div>
             </div>
@@ -42,7 +42,7 @@
                     @Html.LabelFor(model => model.Description, new { @class = "col-form-label fw-bold" })
                 </div>
                 <div class="col-12 col-md-9">
-                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = "3", placeholder = "Nhập mô tả" })
+                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control shadow-none", rows = "3", placeholder = "Nhập mô tả" })
                     @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
                 </div>
             </div>
@@ -66,15 +66,30 @@
 
             <div class="row mb-2">
                 <div class="col-12 col-md-3">
+                    @Html.LabelFor(m => m.GenreId, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.DropDownListFor(
+                        m => m.GenreId,
+                        (SelectList)ViewBag.GenreList,
+                        "-- Chọn thể loại --",
+                        new { @class = "form-select shadow-none" }
+                    )
+                    @Html.ValidationMessageFor(m => m.GenreId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
                     <label class="col-form-label fw-bold">Ngày xuất bản</label>
                 </div>
                 <div class="col-12 col-md-9">
                     <div class="row g-2">
                         <div class="col-12 col-md-4">
-                            <input name="Day" type="number" class="form-control" placeholder="Ngày" value="@Model.PublicationDate.Value.Day" />
+                            <input name="Day" type="number" class="form-control shadow-none" placeholder="Ngày" value="@Model.PublicationDate.Value.Day" />
                         </div>
                         <div class="col-12 col-md-4">
-                            <select name="Month" class="form-control">
+                            <select name="Month" class="form-control shadow-none">
                                 @for (int i = 1; i <= 12; i++)
                                 {
                                     if (i == Model.PublicationDate.Value.Month)
@@ -89,7 +104,7 @@
                             </select>
                         </div>
                         <div class="col-12 col-md-4">
-                            <input name="Year" type="number" class="form-control" placeholder="Năm" value="@Model.PublicationDate.Value.Year" />
+                            <input name="Year" type="number" class="form-control shadow-none" placeholder="Năm" value="@Model.PublicationDate.Value.Year" />
                         </div>
                     </div>
                     @Html.ValidationMessageFor(m => m.PublicationDate, "", new { @class = "text-danger d-block mt-1" })
@@ -101,7 +116,7 @@
                     <label class="col-form-label fw-bold">Ngày tạo</label>
                 </div>
                 <div class="col-12 col-md-9">
-                    <input class="form-control" readonly value="@Html.DisplayFor(m => m.CreatedAt)" />
+                    <input class="form-control shadow-none" readonly value="@Html.DisplayFor(m => m.CreatedAt)" />
                 </div>
             </div>
 

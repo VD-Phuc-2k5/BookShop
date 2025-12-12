@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BookShop.Models
 {
@@ -33,6 +34,13 @@ namespace BookShop.Models
         [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}")]
         [Display(Name = "Ngày xuất bản")]
         public DateTime? PublicationDate { get; set; }
+
+        [Required(ErrorMessage = "Thể loại không được để trống")]
+        [Display(Name = "Thể loại")]
+        public int GenreId { get; set; }
+
+        [ForeignKey("GenreId")]
+        public virtual Genre Genre { get; set; }
 
         [DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}")]
         [Display(Name = "Ngày tạo")]

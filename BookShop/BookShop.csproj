@@ -139,6 +139,7 @@
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\BookController.cs" />
+    <Compile Include="Controllers\GenreController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -166,11 +167,25 @@
     <Compile Include="Migrations\202511300422544_AddIsDeletedAndDeletedAtColumn.Designer.cs">
       <DependentUpon>202511300422544_AddIsDeletedAndDeletedAtColumn.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202512031345557_AddGenreModel.cs" />
+    <Compile Include="Migrations\202512031345557_AddGenreModel.Designer.cs">
+      <DependentUpon>202512031345557_AddGenreModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512120146219_RemoveRequiredDescription.cs" />
+    <Compile Include="Migrations\202512120146219_RemoveRequiredDescription.Designer.cs">
+      <DependentUpon>202512120146219_RemoveRequiredDescription.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512121008437_AddGenreForeignKey.cs" />
+    <Compile Include="Migrations\202512121008437_AddGenreForeignKey.Designer.cs">
+      <DependentUpon>202512121008437_AddGenreForeignKey.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\BookShopDbContext.cs" />
     <Compile Include="Models\Book.cs" />
     <Compile Include="Models\CustomBinder\BinderBook.cs" />
     <Compile Include="Models\DTOs\BookDto.cs" />
+    <Compile Include="Models\DTOs\GenreDto.cs" />
+    <Compile Include="Models\Genre.cs" />
     <Compile Include="Models\ViewModels\BookIndex.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -210,6 +225,11 @@
     <Content Include="Views\Book\Trash.cshtml" />
     <Content Include="Views\Shared\_AdminLayout.cshtml" />
     <Content Include="Views\Book\_ViewStart.cshtml" />
+    <Content Include="Views\Genre\Create.cshtml" />
+    <Content Include="Views\Genre\_ViewStart.cshtml" />
+    <Content Include="Views\Genre\Index.cshtml" />
+    <Content Include="Views\Genre\Update.cshtml" />
+    <Content Include="Views\Genre\Delete.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -239,6 +259,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202511300422544_AddIsDeletedAndDeletedAtColumn.resx">
       <DependentUpon>202511300422544_AddIsDeletedAndDeletedAtColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512031345557_AddGenreModel.resx">
+      <DependentUpon>202512031345557_AddGenreModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512120146219_RemoveRequiredDescription.resx">
+      <DependentUpon>202512120146219_RemoveRequiredDescription.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512121008437_AddGenreForeignKey.resx">
+      <DependentUpon>202512121008437_AddGenreForeignKey.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

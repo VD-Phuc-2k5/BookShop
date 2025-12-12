@@ -11,5 +11,6 @@ namespace BookShop.Models
         public BookShopDbContext(): base("BookShopCS") { }
 
         public DbSet<Book> books { get; set; }
+        public DbSet<Genre> genres { get; set; }
     }
 }
