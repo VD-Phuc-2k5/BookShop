@@ -31,6 +31,31 @@ namespace BookShop.Controllers
             }
         }
 
+        private void RemoveBookAuthors(int bookId)
+        {
+            var existingAuthors = db.bookAuthors.Where(ba => ba.BookId == bookId).ToList();
+            foreach (var bookAuthor in existingAuthors)
+            {
+                db.bookAuthors.Remove(bookAuthor);
+            }
+        }
+
+        private void SaveBookAuthors(Book book, List<int> authorIds)
+        {
+            if (authorIds != null && authorIds.Any())
+            {
+                foreach (int authorId in authorIds)
+                {
+                    var bookAuthor = new BookAuthor
+                    {
+                        BookId = book.Id,
+                        AuthorId = authorId
+                    };
+                    db.bookAuthors.Add(bookAuthor);
+                }
+            }
+        }
+
         public ActionResult Index(
             string searchTerm = "",
             string sortBy = "date_new",
@@ -95,9 +120,19 @@ namespace BookShop.Controllers
             return View(viewModel);
         }
 
-        private ActionResult PendingBooks(Book book)
+        private ActionResult PendingBooks(Book book, List<int> authorIds)
         {
             List<Book> books = Session["PendingBooks"] as List<Book>;
+            Dictionary<int, List<int>> pendingAuthors = Session["PendingAuthors"] as Dictionary<int, List<int>>;
+            if (pendingAuthors == null)
+            {
+                pendingAuthors = new Dictionary<int, List<int>>();
+            }
+
+            int bookIndex = books.Count;
+            pendingAuthors[bookIndex] = authorIds ?? new List<int>();
+            Session["PendingAuthors"] = pendingAuthors;
+
             books.Add(book);
             return PartialView("_PendingBooks", books);
         }
@@ -113,44 +148,97 @@ namespace BookShop.Controllers
                 }
             }
             Session["PendingBooks"] = new List<Book>();
+            Session["PendingAuthors"] = new Dictionary<int, List<int>>();
+
             ViewBag.Genres = new SelectList(db.genres.ToList(), "Id", "Name");
+            ViewBag.Authors = db.authors.ToList();
             return View();
         }
 
         [HttpPost]
-        public ActionResult Create([ModelBinder(typeof(BinderBook))] Book book)
+        public ActionResult Create([ModelBinder(typeof(BinderBook))] Book book, List<int> AuthorIds)
         {
-            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null || book.Price <=  0 || book.GenreId <= 0)
+            // Validate authorIds
+            if (AuthorIds == null || !AuthorIds.Any())
+            {
+                Response.StatusCode = 400;
+                return Json(new { message = "Vui lòng chọn ít nhất một tác giả!" });
+            }
+
+            // Validate authors exist
+            bool allAuthorsExist = AuthorIds.All(id => db.authors.Any(a => a.Id == id));
+            if (!allAuthorsExist)
+            {
+                Response.StatusCode = 400;
+                return Json(new { message = "Một số tác giả không tồn tại!" });
+            }
+
+            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null || book.Price <= 0 || book.GenreId <= 0)
             {
                 Response.StatusCode = 400;
                 return Json(new { message = "Thông tin cung cấp không hợp lệ!" });
             }
+
             ModelState.Clear();
-            return PendingBooks(book);
+            return PendingBooks(book, AuthorIds);
         }
 
         [HttpPost]
         public ActionResult RemoveFromPending(int id = -1)
         {
             List<Book> books = Session["PendingBooks"] as List<Book>;
+            Dictionary<int, List<int>> pendingAuthors = Session["PendingAuthors"] as Dictionary<int, List<int>>;
+
             if (id <= -1 || id >= books.Count)
             {
                 return RedirectToAction("Index");
             }
+
             RemoveCoverImage(books[id].CoverImageUrl);
             books.RemoveAt(id);
+
+            var newPendingAuthors = new Dictionary<int, List<int>>();
+            foreach (var kvp in pendingAuthors)
+            {
+                if (kvp.Key < id)
+                {
+                    newPendingAuthors[kvp.Key] = kvp.Value;
+                }
+                else if (kvp.Key > id)
+                {
+                    newPendingAuthors[kvp.Key - 1] = kvp.Value;
+                }
+            }
+            Session["PendingAuthors"] = newPendingAuthors;
+
             return PartialView("_PendingBooks", books);
         }
 
         public ActionResult SaveAllBooks()
         {
             List<Book> books = Session["PendingBooks"] as List<Book>;
-            foreach (Book book in books)
+            Dictionary<int, List<int>> pendingAuthors = Session["PendingAuthors"] as Dictionary<int, List<int>>;
+
+            if (books == null || books.Count == 0)
             {
-                db.books.Add(book);
+                return RedirectToAction("Index");
             }
+
+            for (int i = 0; i < books.Count; i++)
+            {
+                Book book = books[i];
+                db.books.Add(book);
+                db.SaveChanges();
+                if (pendingAuthors != null && pendingAuthors.ContainsKey(i))
+                {
+                    SaveBookAuthors(book, pendingAuthors[i]);
+                }
+            }
+
             db.SaveChanges();
             Session["PendingBooks"] = new List<Book>();
+            Session["PendingAuthors"] = new Dictionary<int, List<int>>();
+
             return RedirectToAction("Index");
         }
 
@@ -161,17 +249,31 @@ namespace BookShop.Controllers
             {
                 return RedirectToAction("Index");
             }
+
             ViewBag.GenreList = new SelectList(db.genres, "Id", "Name", book.GenreId);
+            ViewBag.Authors = db.authors.ToList();
+
+            var currentAuthorIds = db.bookAuthors
+                .Where(ba => ba.BookId == id)
+                .Select(ba => ba.AuthorId)
+                .ToList();
+            ViewBag.CurrentAuthorIds = currentAuthorIds;
+
             return View(book);
         }
 
         [HttpPost]
-        public ActionResult Update([ModelBinder(typeof(BinderBook))] Book newBook, int id = -1)
+        public ActionResult Update([ModelBinder(typeof(BinderBook))] Book newBook, List<int> AuthorIds, int id = -1)
         {
             Book oldBook = db.books.Find(id);
             if (oldBook == null)
             {
                 return RedirectToAction("Index");
+            }
+
+            if (AuthorIds == null || !AuthorIds.Any())
+            {
+                ModelState.AddModelError("", "Vui lòng chọn ít nhất một tác giả");
             }
 
             if (newBook.PublicationDate == null)
@@ -187,6 +289,14 @@ namespace BookShop.Controllers
             if (!ModelState.IsValid)
             {
                 ViewBag.GenreList = new SelectList(db.genres, "Id", "Name", oldBook.GenreId);
+                ViewBag.Authors = db.authors.ToList();
+
+                var currentAuthorIds = db.bookAuthors
+                    .Where(ba => ba.BookId == id)
+                    .Select(ba => ba.AuthorId)
+                    .ToList();
+                ViewBag.CurrentAuthorIds = currentAuthorIds;
+
                 return View(oldBook);
             }
 
@@ -198,6 +308,10 @@ namespace BookShop.Controllers
             oldBook.CoverImageUrl = newBook.CoverImageUrl;
             oldBook.GenreId = newBook.GenreId;
             oldBook.PublicationDate = newBook.PublicationDate;
+
+            RemoveBookAuthors(id);
+            db.SaveChanges();
+            SaveBookAuthors(oldBook, AuthorIds);
             db.SaveChanges();
 
             return RedirectToAction("Index");

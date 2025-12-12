@@ -56,6 +56,35 @@
                             @Html.ValidationMessageFor(m => m.GenreId, "", new { @class = "text-danger" })
                         </div>
                     </div>
+
+                    <!-- Author Selection Section -->
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="col-form-label fw-bold">Tác giả</label>
+                            <div class="author-selector">
+                                <div class="d-flex gap-2 align-items-center">
+                                    <select id="authorDropdown" class="form-select author-dropdown flex-grow-1 shadow-none">
+                                        <option value="">-- Chọn tác giả --</option>
+                                        @foreach (var author in (List<BookShop.Models.Author>)ViewBag.Authors)
+                                        {
+                                            <option value="@author.Id">@author.Name</option>
+                                        }
+                                    </select>
+                                    <button type="button" id="addAuthorBtn" class="add-author-btn" disabled>
+                                        <i class="fas fa-plus"></i> Thêm
+                                    </button>
+                                </div>
+
+                                <div class="selected-authors-container" id="selectedAuthorsContainer">
+                                    <div class="empty-authors-message" id="emptyMessage">
+                                        Chưa có tác giả nào được chọn
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="text-danger" id="authorError"></span>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="col-form-label fw-bold">Ngày xuất bản</label>
@@ -114,6 +143,58 @@
 @section Scripts {
     <script>
         $(document).ready(function () {
+            const selectedAuthors = new Map(); // Store id -> name pairs
+            const authorDropdown = $("#authorDropdown");
+            const addAuthorBtn = $("#addAuthorBtn");
+            const authorsContainer = $("#selectedAuthorsContainer");
+            const emptyMessage = $("#emptyMessage");
+            const authorError = $("#authorError");
+
+            // Enable/disable add button based on dropdown selection
+            authorDropdown.on("change", function() {
+                const selectedValue = $(this).val();
+                addAuthorBtn.prop("disabled", !selectedValue);
+            });
+
+            // Add author
+            addAuthorBtn.on("click", function() {
+                const authorId = authorDropdown.val();
+                const authorName = authorDropdown.find("option:selected").text();
+
+                if (authorId && !selectedAuthors.has(authorId)) {
+                    selectedAuthors.set(authorId, authorName);
+                    renderAuthors();
+                    authorDropdown.val("");
+                    addAuthorBtn.prop("disabled", true);
+                    authorError.text("");
+                }
+            });
+
+            // Remove author
+            $(document).on("click", ".remove-author", function() {
+                const authorId = $(this).data("author-id");
+                selectedAuthors.delete(authorId.toString());
+                renderAuthors();
+            });
+
+            function renderAuthors() {
+                authorsContainer.empty();
+
+                if (selectedAuthors.size === 0) {
+                    authorsContainer.html('<div class="empty-authors-message">Chưa có tác giả nào được chọn</div>');
+                } else {
+                    selectedAuthors.forEach((name, id) => {
+                        const tag = $(`
+                            <div class="author-tag">
+                                <span>${name}</span>
+                                <span class="remove-author" data-author-id="${id}">×</span>
+                            </div>
+                        `);
+                        authorsContainer.append(tag);
+                    });
+                }
+            }
+
             async function renderPendingTable(response) {
                 const pendingContainer = $("#pending-container")[0];
                 const pendingBooksHtml = await response.text();
@@ -122,9 +203,22 @@
 
             $("#createForm").on("submit", async function (e) {
                 e.preventDefault();
+
+                // Validate authors
+                if (selectedAuthors.size === 0) {
+                    authorError.text("Vui lòng chọn ít nhất một tác giả");
+                    return;
+                }
+
                 const action = $(this).attr("action");
                 const form = $("#createForm")[0];
                 const formData = new FormData(form);
+
+                // Add author IDs to form data
+                selectedAuthors.forEach((name, id) => {
+                    formData.append("AuthorIds", id);
+                });
+
                 const response = await fetch(`@API_URL${action}`, {
                     method: "POST",
                     body: formData
@@ -132,6 +226,10 @@
 
                 if (response.status === 200) {
                     await renderPendingTable(response);
+                    // Reset form and authors
+                    form.reset();
+                    selectedAuthors.clear();
+                    renderAuthors();
                 }
                 else {
                     const data = await response.json();

@@ -48,5 +48,8 @@ namespace BookShop.Models
 
         public bool IsDeleted { get; set; } = false;
         public DateTime? DeletedAt { get; set; } = null;
+
+        public virtual ICollection<BookAuthor> BookAuthors { get; set; }
+
     }
 }

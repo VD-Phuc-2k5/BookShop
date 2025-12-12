@@ -19,7 +19,7 @@
             <!-- Sidebar -->
             <aside class="col-md-2 p-0 admin-sidebar" id="sidebar">
                 <div class="col-12 sidebar-header">
-                    <a id="home-link" href="@Url.Action("Index", "Home")" class="sidebar-logo">
+                    <a id="home-link" href="@Url.Action("Index", "Book")" class="sidebar-logo">
                         <i class="fa-solid fa-book"></i> BookShop
                     </a>
                 </div>
@@ -37,7 +37,7 @@
                         </li>
 
                         <li class="menu-item">
-                            <a href="@Url.Action("Index", "Genre")" 
+                            <a href="@Url.Action("Index", "Genre")"
                                class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "Index" && ViewContext.RouteData.Values["Controller"].ToString() == "Genre" ? "active" : "")">
                                 <span class="menu-icon">
                                     <i class="fa-solid fa-layer-group"></i>
@@ -47,7 +47,7 @@
                         </li>
 
                         <li class="menu-item">
-                            <a href="@Url.Action("Index", "Author")" 
+                            <a href="@Url.Action("Index", "Author")"
                                class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "Index" && ViewContext.RouteData.Values["Controller"].ToString() == "Author" ? "active" : "")">
                                 <span class="menu-icon">
                                     <i class="fa-solid fa-user-pen"></i>
@@ -78,7 +78,7 @@
                 </nav>
             </aside>
 
-            <div  class="p-0" id="mainContentWrap">
+            <div class="p-0" id="mainContentWrap">
                 <!-- Navbar -->
                 <nav class="navbar admin-navbar w-100" id="navbar">
                     <div class="container-fluid">
@@ -125,7 +125,6 @@
     <script src="~/Scripts/jquery.validate.min.js"></script>
     <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-
     <script>
         $(document).ready(function () {
             const sidebar = $('#sidebar');

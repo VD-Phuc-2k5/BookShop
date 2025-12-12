@@ -18,5 +18,7 @@ namespace BookShop.Models
 
         [DisplayName("Tiểu sử")]
         public string Bio { get; set; }
+
+        public virtual ICollection<BookAuthor> BookAuthors { get; set; }
     }
 }

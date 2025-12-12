@@ -184,8 +184,13 @@
     <Compile Include="Migrations\202512121115267_AddAuthorModel.Designer.cs">
       <DependentUpon>202512121115267_AddAuthorModel.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202512121353168_AddBookAuthorModel.cs" />
+    <Compile Include="Migrations\202512121353168_AddBookAuthorModel.Designer.cs">
+      <DependentUpon>202512121353168_AddBookAuthorModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Author.cs" />
+    <Compile Include="Models\BookAuthor.cs" />
     <Compile Include="Models\BookShopDbContext.cs" />
     <Compile Include="Models\Book.cs" />
     <Compile Include="Models\CustomBinder\BinderBook.cs" />
@@ -283,6 +288,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202512121115267_AddAuthorModel.resx">
       <DependentUpon>202512121115267_AddAuthorModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512121353168_AddBookAuthorModel.resx">
+      <DependentUpon>202512121353168_AddBookAuthorModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>
