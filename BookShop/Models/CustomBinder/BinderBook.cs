@@ -18,6 +18,8 @@ namespace BookShop.Models.CustomBinder
             string name = request.Form["Name"];
             string description = request.Form["Description"];
             double price = 0;
+            int genreId = 0;
+            int.TryParse(request.Form["GenreId"], out genreId);
             double.TryParse(request.Form["Price"], out price);
             string coverImageUrl;
             HttpPostedFileBase imageFile = request.Files["ImageFile"];
@@ -80,6 +82,7 @@ namespace BookShop.Models.CustomBinder
                 Description = description,
                 CoverImageUrl = coverImageUrl,
                 PublicationDate = publicationDate,
+                GenreId = genreId,
                 CreatedAt = DateTime.Now,
             };
         }

@@ -175,6 +175,10 @@
     <Compile Include="Migrations\202512120146219_RemoveRequiredDescription.Designer.cs">
       <DependentUpon>202512120146219_RemoveRequiredDescription.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202512121008437_AddGenreForeignKey.cs" />
+    <Compile Include="Migrations\202512121008437_AddGenreForeignKey.Designer.cs">
+      <DependentUpon>202512121008437_AddGenreForeignKey.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\BookShopDbContext.cs" />
     <Compile Include="Models\Book.cs" />
@@ -261,6 +265,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202512120146219_RemoveRequiredDescription.resx">
       <DependentUpon>202512120146219_RemoveRequiredDescription.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512121008437_AddGenreForeignKey.resx">
+      <DependentUpon>202512121008437_AddGenreForeignKey.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

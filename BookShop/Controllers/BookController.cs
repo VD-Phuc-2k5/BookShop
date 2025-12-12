@@ -31,52 +31,49 @@ namespace BookShop.Controllers
             }
         }
 
-        public ActionResult Index(string searchTerm = "", string sortBy = "date_new", int page = 1, int pageSize = 8)
+        public ActionResult Index(
+            string searchTerm = "",
+            string sortBy = "date_new",
+            int genreId = 0,
+            int page = 1,
+            int pageSize = 8
+        )
         {
-            // Query base
             var query = db.books.Where(r => r.IsDeleted == false);
 
-            // Search functionality
+            // Search
             if (!string.IsNullOrEmpty(searchTerm))
             {
                 searchTerm = searchTerm.Trim().ToLower();
                 query = query.Where(b => b.Name.ToLower().Contains(searchTerm));
             }
 
-            // Sorting functionality
-            switch (sortBy)
+            // Filter by Genre
+            if (genreId > 0)
             {
-                case "name":
-                    query = query.OrderBy(b => b.Name);
-                    break;
-                case "price_asc":
-                    query = query.OrderBy(b => b.Price);
-                    break;
-                case "price_desc":
-                    query = query.OrderByDescending(b => b.Price);
-                    break;
-                case "date_old":
-                    query = query.OrderBy(b => b.CreatedAt);
-                    break;
-                case "date_new":
-                default:
-                    query = query.OrderByDescending(b => b.CreatedAt);
-                    break;
+                query = query.Where(b => b.GenreId == genreId);
             }
 
-            // Get total items for pagination
-            int totalItems = query.Count();
+            // Sorting
+            switch (sortBy)
+            {
+                case "name": query = query.OrderBy(b => b.Name); break;
+                case "price_asc": query = query.OrderBy(b => b.Price); break;
+                case "price_desc": query = query.OrderByDescending(b => b.Price); break;
+                case "date_old": query = query.OrderBy(b => b.CreatedAt); break;
+                default: query = query.OrderByDescending(b => b.CreatedAt); break;
+            }
 
             // Pagination
+            int totalItems = query.Count();
             int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
-            page = Math.Max(1, Math.Min(page, totalPages > 0 ? totalPages : 1));
+            page = Math.Max(1, Math.Min(page, totalPages == 0 ? 1 : totalPages));
 
             var books = query
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
 
-            // Create ViewModel
             var viewModel = new BookIndex
             {
                 Books = books,
@@ -88,10 +85,11 @@ namespace BookShop.Controllers
                 SortBy = sortBy
             };
 
-            // Pass data to ViewBag for form retention
+            // Pass filter states
             ViewBag.SearchTerm = searchTerm;
             ViewBag.SortBy = sortBy;
             ViewBag.PageSize = pageSize;
+            ViewBag.GenreId = genreId;
             ViewBag.Genres = db.genres.ToList();
 
             return View(viewModel);
@@ -115,13 +113,14 @@ namespace BookShop.Controllers
                 }
             }
             Session["PendingBooks"] = new List<Book>();
+            ViewBag.Genres = new SelectList(db.genres.ToList(), "Id", "Name");
             return View();
         }
 
         [HttpPost]
         public ActionResult Create([ModelBinder(typeof(BinderBook))] Book book)
         {
-            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null || book.Price <= 0)
+            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null || book.Price <=  0 || book.GenreId <= 0)
             {
                 Response.StatusCode = 400;
                 return Json(new { message = "Thông tin cung cấp không hợp lệ!" });
@@ -162,6 +161,7 @@ namespace BookShop.Controllers
             {
                 return RedirectToAction("Index");
             }
+            ViewBag.GenreList = new SelectList(db.genres, "Id", "Name", book.GenreId);
             return View(book);
         }
 
@@ -186,6 +186,7 @@ namespace BookShop.Controllers
 
             if (!ModelState.IsValid)
             {
+                ViewBag.GenreList = new SelectList(db.genres, "Id", "Name", oldBook.GenreId);
                 return View(oldBook);
             }
 
@@ -195,6 +196,7 @@ namespace BookShop.Controllers
             oldBook.Price = newBook.Price;
             oldBook.Description = newBook.Description;
             oldBook.CoverImageUrl = newBook.CoverImageUrl;
+            oldBook.GenreId = newBook.GenreId;
             oldBook.PublicationDate = newBook.PublicationDate;
             db.SaveChanges();
 

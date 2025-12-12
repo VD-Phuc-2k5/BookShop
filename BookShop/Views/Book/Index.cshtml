@@ -1,7 +1,6 @@
 ﻿@model BookShop.Models.ViewModels.BookIndex
 @{
     ViewBag.Title = "Quản lý sách";
-    Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -34,17 +33,13 @@
                 </div>
                 <div class="col-12 col-md-6 col-lg-3">
                     <label class="form-label fw-bold">Thể loại</label>
-                    <select name="sortBy" class="form-select shadow-none">
-                        @if (ViewBag.Genres != null)
+                    <select name="genreId" class="form-select shadow-none">
+                        <option value="0">-- Tất cả thể loại --</option>
+                        @foreach (var g in ViewBag.Genres)
                         {
-                            foreach (var genre in ViewBag.Genres)
-                            {
-                                <option value="@genre.Name">@genre.Name</option>
-                            }
-                        }
-                        else
-                        {
-                            <option value="">không có thể loại nào</option>
+                            <option value="@g.Id" @(ViewBag.GenreId == g.Id ? "selected" : "")>
+                                @g.Name
+                            </option>
                         }
                     </select>
                 </div>

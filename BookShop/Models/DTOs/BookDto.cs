@@ -36,5 +36,9 @@ namespace BookShop.Models.DTOs
         [Required(ErrorMessage = "Năm xuất bản không được để trống")]
         [Display(Name = "Năm xuất bản")]
         public int Year { get; set; }
+
+        [Required(ErrorMessage = "Thể loại không được để trống")]
+        [Display(Name = "Thể loại")]
+        public int GenreId { get; set; }
     }
 }

@@ -66,6 +66,21 @@
 
             <div class="row mb-2">
                 <div class="col-12 col-md-3">
+                    @Html.LabelFor(m => m.GenreId, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.DropDownListFor(
+                        m => m.GenreId,
+                        (SelectList)ViewBag.GenreList,
+                        "-- Chọn thể loại --",
+                        new { @class = "form-select shadow-none" }
+                    )
+                    @Html.ValidationMessageFor(m => m.GenreId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
                     <label class="col-form-label fw-bold">Ngày xuất bản</label>
                 </div>
                 <div class="col-12 col-md-9">
