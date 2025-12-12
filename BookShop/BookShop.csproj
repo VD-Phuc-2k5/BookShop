@@ -138,6 +138,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AuthorController.cs" />
     <Compile Include="Controllers\BookController.cs" />
     <Compile Include="Controllers\GenreController.cs" />
     <Compile Include="Global.asax.cs">
@@ -179,10 +180,16 @@
     <Compile Include="Migrations\202512121008437_AddGenreForeignKey.Designer.cs">
       <DependentUpon>202512121008437_AddGenreForeignKey.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202512121115267_AddAuthorModel.cs" />
+    <Compile Include="Migrations\202512121115267_AddAuthorModel.Designer.cs">
+      <DependentUpon>202512121115267_AddAuthorModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Models\Author.cs" />
     <Compile Include="Models\BookShopDbContext.cs" />
     <Compile Include="Models\Book.cs" />
     <Compile Include="Models\CustomBinder\BinderBook.cs" />
+    <Compile Include="Models\DTOs\AuthorDto.cs" />
     <Compile Include="Models\DTOs\BookDto.cs" />
     <Compile Include="Models\DTOs\GenreDto.cs" />
     <Compile Include="Models\Genre.cs" />
@@ -230,6 +237,11 @@
     <Content Include="Views\Genre\Index.cshtml" />
     <Content Include="Views\Genre\Update.cshtml" />
     <Content Include="Views\Genre\Delete.cshtml" />
+    <Content Include="Views\Author\Index.cshtml" />
+    <Content Include="Views\Author\_ViewStart.cshtml" />
+    <Content Include="Views\Author\Create.cshtml" />
+    <Content Include="Views\Author\Update.cshtml" />
+    <Content Include="Views\Author\Delete.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -268,6 +280,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202512121008437_AddGenreForeignKey.resx">
       <DependentUpon>202512121008437_AddGenreForeignKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512121115267_AddAuthorModel.resx">
+      <DependentUpon>202512121115267_AddAuthorModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

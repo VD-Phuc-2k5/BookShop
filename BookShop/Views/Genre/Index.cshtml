@@ -8,38 +8,50 @@
     @Html.ActionLink("Thêm thể loại", "Create", "Genre", null, new { @class = "btn primary-btn" })
 </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th class="text-center" valign="middle">@Html.DisplayNameFor(m => m[0].Name)</th>
-            <th class="text-center" valign="middle">@Html.DisplayNameFor(m => m[0].Description)</th>
-            <th class="text-center" valign="middle">Thao tác</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var genre in Model)
-        {
+@if (Model == null || !Model.Any())
+{
+    <div class="container-fluid">
+        <img src="~/Images/empty.jpg"
+             alt="Empty"
+             class="img-fluid offset-4 col-4" />
+        <h5 class="col-12 text-muted text-center">Không có thể loại nào!</h5>
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
             <tr>
-                <td class="text-center" valign="middle">@genre.Name</td>
-                @if (genre.Description != null)
-                {
-                    <td class="text-center" valign="middle">@genre.Description</td>
-                }
-                else
-                {
-                    <td class="text-center" valign="middle">không có mô tả về thể loại này</td>
-                }
-                <td class="text-center d-flex flex-column flex-lg-row gap-1" valign="middle">
-                    <a href="@Url.Action("Update", "Genre", new { id = genre.Id })" class="btn btn-warning flex-grow-1">
-                        <span class="w-100">Sửa</span>
-                    </a>
-                    <a href="@Url.Action("Delete", "Genre", new { id = genre.Id })" class="btn btn-danger flex-grow-1">
-                        <span class="w-100">Xóa</span>
-                    </a>
-                </td>
+                <th class="text-center" valign="middle">@Html.DisplayNameFor(m => m[0].Name)</th>
+                <th class="text-center" valign="middle">@Html.DisplayNameFor(m => m[0].Description)</th>
+                <th class="text-center" valign="middle">Thao tác</th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var genre in Model)
+            {
+                <tr>
+                    <td class="text-center" valign="middle">@genre.Name</td>
+                    @if (genre.Description != null)
+                    {
+                        <td class="text-center" valign="middle">@genre.Description</td>
+                    }
+                    else
+                    {
+                        <td class="text-center" valign="middle">không có mô tả về thể loại này</td>
+                    }
+                    <td class="text-center d-flex flex-column flex-lg-row gap-1" valign="middle">
+                        <a href="@Url.Action("Update", "Genre", new { id = genre.Id })" class="btn btn-warning flex-grow-1">
+                            <span class="w-100">Sửa</span>
+                        </a>
+                        <a href="@Url.Action("Delete", "Genre", new { id = genre.Id })" class="btn btn-danger flex-grow-1">
+                            <span class="w-100">Xóa</span>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 
 

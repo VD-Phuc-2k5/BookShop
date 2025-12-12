@@ -1,0 +1,50 @@
+﻿@model BookShop.Models.Author
+@{
+    ViewBag.Title = "Cập nhật thông tin tác giả";
+}
+
+<div class="row">
+    <div class="col-12 col-md-10 mx-auto rounded border p-3 shadow-sm">
+        <h3 class="text-center mb-4">Cập nhật thông tin tác giả</h3>
+        @using (Html.BeginForm())
+        {
+            <div class="row mb-2">
+                <div class="col-md-3">
+                    <label class="col-form-label fw-bold">Mã tác giả</label>
+                </div>
+                <div class="col-md-9">
+                    <input class="form-control shadow-none" name="Id" readonly value="@Model.Id" />
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    @Html.LabelFor(model => model.Name, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control shadow-none", placeholder = "Nhập tên tác giả" })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    @Html.LabelFor(model => model.Bio, new { @class = "col-form-label fw-bold" })
+                </div>
+                <div class="col-12 col-md-9">
+                    @Html.TextAreaFor(model => model.Bio, new { @class = "form-control shadow-none", rows = "3", placeholder = "Nhập tiểu sử tác giả" })
+                    @Html.ValidationMessageFor(model => model.Bio, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mt-3 col-12 col-md-9 offset-md-3">
+                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                    <button class="btn primary-btn w-100" type="submit">Cập nhật thông tin tác giả</button>
+                </div>
+                <div class="col-12 col-md-6">
+                    @Html.ActionLink("Hủy", "Index", "Author", null, new { @class = "btn btn-outline-secondary text-decoration-none w-100" })
+                </div>
+            </div>
+        }
+    </div>
+</div>

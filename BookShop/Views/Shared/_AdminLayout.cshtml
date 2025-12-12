@@ -47,7 +47,8 @@
                         </li>
 
                         <li class="menu-item">
-                            <a href="@Url.Action("Index", "Author")" class="menu-link">
+                            <a href="@Url.Action("Index", "Author")" 
+                               class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "Index" && ViewContext.RouteData.Values["Controller"].ToString() == "Author" ? "active" : "")">
                                 <span class="menu-icon">
                                     <i class="fa-solid fa-user-pen"></i>
                                 </span>

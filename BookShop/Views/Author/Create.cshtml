@@ -1,0 +1,51 @@
+﻿@model BookShop.Models.DTOs.AuthorDto
+@{ 
+    ViewBag.Title = "Thêm tác giả";
+}
+
+<div class="col-12 col-lg-6 offset-lg-3 mt-3">
+    @if (ViewBag.CreateStatus == true)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert" id="auto-alert">
+            <strong>Success!</strong> thêm tác giả mới thành công!
+        </div>
+        <script>
+            setTimeout(() => {
+                const alert = document.getElementById("auto-alert");
+                if (alert) {
+                    alert.classList.remove("show");
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 1000);
+        </script>
+    }
+    <div class="rounded shadow-sm p-3 w-100 h-100" style="border: 1px solid #eaeaea">
+        <h3 class="text-center mb-3">Thêm Tác Giả Mới</h3>
+        @using (Html.BeginForm())
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <label class="col-form-label fw-bold">@Html.DisplayNameFor(m => m.Name)</label>
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control shadow-none", placeholder = "Nhập tên tác giả" })
+                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <label class="col-form-label fw-bold">@Html.DisplayNameFor(m => m.Bio)</label>
+                    @Html.TextAreaFor(m => m.Bio, new { @class = "form-control shadow-none h-auto", placeholder = "Nhập tiểu sử tác giả", rows = "4" })
+                    @Html.ValidationMessageFor(m => m.Bio, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-12">
+                    <button type="submit" class="btn primary-btn w-100 py-2">
+                        Thêm tác giả
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
