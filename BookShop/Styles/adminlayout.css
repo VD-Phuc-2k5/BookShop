@@ -266,3 +266,107 @@ body {
 #mainContent::-webkit-scrollbar-thumb:hover {
     background: #555;
 }
+
+.author-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #5CD799;
+    color: white;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 4px;
+    animation: slideIn 0.3s ease;
+}
+
+    .author-tag .remove-author {
+        cursor: pointer;
+        background: rgba(255,255,255);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        color: #333333;
+    }
+
+        .author-tag .remove-author:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.1);
+        }
+
+.author-selector {
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    transition: all 0.3s;
+}
+
+    .author-selector:hover {
+        border-color: #5CD799;
+        background: #f5f5f5;
+    }
+
+.selected-authors-container {
+    min-height: 60px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    margin-top: 12px;
+}
+
+.empty-authors-message {
+    color: #9ca3af;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.add-author-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #5CD799;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    border: none;
+}
+
+    .add-author-btn:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+.author-dropdown {
+    border-radius: 8px;
+    border: 2px solid #e5e7eb;
+    padding: 10px;
+    transition: all 0.3s;
+}
+
+    .author-dropdown:focus {
+        border-color: #5CD799;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }

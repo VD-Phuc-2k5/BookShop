@@ -40,5 +40,7 @@ namespace BookShop.Models.DTOs
         [Required(ErrorMessage = "Thể loại không được để trống")]
         [Display(Name = "Thể loại")]
         public int GenreId { get; set; }
+
+        public List<int> AuthorIds { get; set; } = new List<int>();
     }
 }

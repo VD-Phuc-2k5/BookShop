@@ -1,12 +1,13 @@
 ﻿@model BookShop.Models.Book
 @{
     ViewBag.Title = "Cập nhật thông tin sách";
+    var currentAuthorIds = ViewBag.CurrentAuthorIds as List<int> ?? new List<int>();
 }
 
 <div class="row">
     <div class="col-12 col-md-10 mx-auto rounded border p-3 shadow-sm">
         <h3 class="text-center mb-4">Cập nhật thông tin sách</h3>
-        @using (Html.BeginForm("Update", "Book", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        @using (Html.BeginForm("Update", "Book", FormMethod.Post, new { enctype = "multipart/form-data", id = "updateForm" }))
         {
             <div class="row mb-2">
                 <div class="col-md-3">
@@ -79,6 +80,36 @@
                 </div>
             </div>
 
+            <!-- Author Selection Section -->
+            <div class="row mb-2">
+                <div class="col-12 col-md-3">
+                    <label class="col-form-label fw-bold">Tác giả</label>
+                </div>
+                <div class="col-12 col-md-9">
+                    <div class="author-selector">
+                        <div class="d-flex gap-2 align-items-center">
+                            <select id="authorDropdown" class="form-select author-dropdown flex-grow-1 shadow-none">
+                                <option value="">-- Chọn tác giả --</option>
+                                @foreach (var author in (List<BookShop.Models.Author>)ViewBag.Authors)
+                                {
+                                    <option value="@author.Id" data-name="@author.Name">@author.Name</option>
+                                }
+                            </select>
+                            <button type="button" id="addAuthorBtn" class="add-author-btn" disabled>
+                                <i class="fas fa-plus"></i> Thêm
+                            </button>
+                        </div>
+
+                        <div class="selected-authors-container" id="selectedAuthorsContainer">
+                            <div class="empty-authors-message" id="emptyMessage">
+                                Chưa có tác giả nào được chọn
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-danger" id="authorError">@ViewBag.AuthorError</span>
+                </div>
+            </div>
+
             <div class="row mb-2">
                 <div class="col-12 col-md-3">
                     <label class="col-form-label fw-bold">Ngày xuất bản</label>
@@ -131,3 +162,97 @@
         }
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const selectedAuthors = new Map(); 
+            const authorDropdown = $("#authorDropdown");
+            const addAuthorBtn = $("#addAuthorBtn");
+            const authorsContainer = $("#selectedAuthorsContainer");
+            const emptyMessage = $("#emptyMessage");
+            const authorError = $("#authorError");
+
+            // Load existing authors
+            const existingAuthorIds = @Html.Raw(Json.Encode(currentAuthorIds));
+            if (existingAuthorIds && existingAuthorIds.length > 0) {
+                existingAuthorIds.forEach(function(authorId) {
+                    const option = authorDropdown.find(`option[value="${authorId}"]`);
+                    if (option.length > 0) {
+                        const authorName = option.data('name');
+                        selectedAuthors.set(authorId.toString(), authorName);
+                    }
+                });
+                renderAuthors();
+            }
+
+            // Enable/disable add button based on dropdown selection
+            authorDropdown.on("change", function() {
+                const selectedValue = $(this).val();
+                addAuthorBtn.prop("disabled", !selectedValue);
+            });
+
+            // Add author
+            addAuthorBtn.on("click", function() {
+                const authorId = authorDropdown.val();
+                const authorName = authorDropdown.find("option:selected").text();
+
+                if (authorId && !selectedAuthors.has(authorId)) {
+                    selectedAuthors.set(authorId, authorName);
+                    renderAuthors();
+                    authorDropdown.val("");
+                    addAuthorBtn.prop("disabled", true);
+                    authorError.text("");
+                }
+            });
+
+            // Remove author
+            $(document).on("click", ".remove-author", function() {
+                const authorId = $(this).data("author-id");
+                selectedAuthors.delete(authorId.toString());
+                renderAuthors();
+            });
+
+            function renderAuthors() {
+                authorsContainer.empty();
+
+                if (selectedAuthors.size === 0) {
+                    authorsContainer.html('<div class="empty-authors-message">Chưa có tác giả nào được chọn</div>');
+                } else {
+                    selectedAuthors.forEach((name, id) => {
+                        const tag = $(`
+                            <div class="author-tag">
+                                <span>${name}</span>
+                                <span class="remove-author" data-author-id="${id}">×</span>
+                            </div>
+                        `);
+                        authorsContainer.append(tag);
+                    });
+                }
+            }
+
+            $("#updateForm").on("submit", function (e) {
+                // Validate authors
+                if (selectedAuthors.size === 0) {
+                    e.preventDefault();
+                    authorError.text("Vui lòng chọn ít nhất một tác giả");
+                    return false;
+                }
+
+                // Remove existing AuthorIds inputs
+                $('input[name="AuthorIds"]').remove();
+
+                // Add author IDs to form
+                selectedAuthors.forEach((name, id) => {
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'AuthorIds',
+                        value: id
+                    }).appendTo('#updateForm');
+                });
+
+                return true;
+            });
+        });
+    </script>
+}

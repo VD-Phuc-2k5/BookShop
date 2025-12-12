@@ -22,7 +22,7 @@
                     @Html.LabelFor(model => model.Name, new { @class = "col-form-label fw-bold" })
                 </div>
                 <div class="col-12 col-md-9">
-                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control shadow-none", placeholder = "Nhập tên sách" })
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control shadow-none", placeholder = "Nhập thể loại" })
                     @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
                 </div>
             </div>
@@ -32,14 +32,14 @@
                     @Html.LabelFor(model => model.Description, new { @class = "col-form-label fw-bold" })
                 </div>
                 <div class="col-12 col-md-9">
-                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control shadow-none", rows = "3", placeholder = "Nhập mô tả" })
+                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control shadow-none", rows = "3", placeholder = "Mô tả về thể loại" })
                     @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
                 </div>
             </div>
 
-            <div class="row mt-3">
+            <div class="row mt-3 col-12 col-md-9 offset-md-3">
                 <div class="col-12 col-md-6 mb-2 mb-md-0">
-                    <button class="btn primary-btn w-100" type="submit">Cập nhật sách</button>
+                    <button class="btn primary-btn w-100" type="submit">Cập nhật thể loại</button>
                 </div>
                 <div class="col-12 col-md-6">
                     @Html.ActionLink("Hủy", "Index", "Genre", null, new { @class = "btn btn-outline-secondary text-decoration-none w-100" })
