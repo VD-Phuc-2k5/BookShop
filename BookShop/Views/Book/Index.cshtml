@@ -5,8 +5,8 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="mb-0">Danh sách sản phẩm</h2>
-    @Html.ActionLink("Thêm sách mới", "Create", "Book", null, new { @class = "btn btn-primary" })
+    <h3 class="mb-0"></h3>
+    @Html.ActionLink("Thêm sách mới", "Create", "Book", null, new { @class = "btn primary-btn" })
 </div>
 
 <!-- Search and Filter Section -->
@@ -14,17 +14,17 @@
     <div class="card-body">
         <form method="get" action="@Url.Action("Index", "Book")" id="filterForm">
             <div class="row g-3">
-                <div class="col-12 col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-3">
                     <label class="form-label fw-bold">Tìm kiếm</label>
                     <input type="text"
                            name="searchTerm"
-                           class="form-control"
+                           class="form-control shadow-none"
                            placeholder="Tìm theo tên sách..."
                            value="@ViewBag.SearchTerm">
                 </div>
-                <div class="col-12 col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-3">
                     <label class="form-label fw-bold">Sắp xếp theo</label>
-                    <select name="sortBy" class="form-select">
+                    <select name="sortBy" class="form-select shadow-none">
                         <option value="name" @(ViewBag.SortBy == "name" ? "selected" : "")>Tên sách</option>
                         <option value="price_asc" @(ViewBag.SortBy == "price_asc" ? "selected" : "")>Giá tăng dần</option>
                         <option value="price_desc" @(ViewBag.SortBy == "price_desc" ? "selected" : "")>Giá giảm dần</option>
@@ -32,8 +32,24 @@
                         <option value="date_old" @(ViewBag.SortBy == "date_old" ? "selected" : "")>Cũ nhất</option>
                     </select>
                 </div>
-                <div class="col-12 col-md-8 col-lg-3 offset-lg-1 d-flex align-items-end gap-2">
-                    <button type="submit" class="btn btn-primary flex-grow-1">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label class="form-label fw-bold">Thể loại</label>
+                    <select name="sortBy" class="form-select shadow-none">
+                        @if (ViewBag.Genres != null)
+                        {
+                            foreach (var genre in ViewBag.Genres)
+                            {
+                                <option value="@genre.Name">@genre.Name</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">không có thể loại nào</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3 d-flex align-items-end gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1 primary-btn">
                         <i class="fa-solid fa-filter"></i> <span class="d-none d-sm-inline">Lọc</span>
                     </button>
                     <a href="@Url.Action("Index", "Book")" class="btn btn-outline-secondary flex-grow-1">
@@ -207,12 +223,12 @@ else
 
 <style>
     .page-link {
-        color: #0d6efd;
+        color: #5CD799;
     }
 
     .page-item.active .page-link {
-        background-color: #0d6efd;
-        border-color: #0d6efd;
+        background-color: #5CD799;
+        border-color: #5CD799;
     }
 
     .line-2 {

@@ -92,6 +92,7 @@ namespace BookShop.Controllers
             ViewBag.SearchTerm = searchTerm;
             ViewBag.SortBy = sortBy;
             ViewBag.PageSize = pageSize;
+            ViewBag.Genres = db.genres.ToList();
 
             return View(viewModel);
         }
