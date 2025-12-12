@@ -247,6 +247,7 @@
     <Content Include="Views\Author\Create.cshtml" />
     <Content Include="Views\Author\Update.cshtml" />
     <Content Include="Views\Author\Delete.cshtml" />
+    <Content Include="Views\Book\Detail.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
