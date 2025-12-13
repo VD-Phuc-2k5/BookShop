@@ -27,20 +27,51 @@
             </div>
 
             <ul class="header__nav__list">
-                <li><a href="/about">About Us</a></li>
-                <li><a href="/account">My Account</a></li>
             </ul>
 
             <div class="header__nav__elementor" style="min-width: 200px; flex-direction: row-reverse">
-                <div id="cart" class="empty">
-                    <div class="header__nav__elementor--item notify" data-count="0">
-                        <i class="fas fa-shopping-cart"></i>
+                <div class="dropdown">
+                    <div class="user-dropdown" data-bs-toggle="dropdown">
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <div class="d-none d-md-block">
+                                <div class="fw-semibold">@User.Identity.Name</div>
+                                <small class="opacity-75">@(User.IsInRole("Admin") ? "Admin" : "Customer")</small>
+                            </div>
+                        }
+                        <i class="fa-solid fa-chevron-down d-none d-md-block"></i>
                     </div>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("Login", "Account")">
+                                    Đăng nhập
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("Register", "Account")">
+                                    Đăng Ký
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
+                                </a>
+                            </li>
+                        }
+                    </ul>
                 </div>
 
-                <div id="bars" class="empty">
-                    <div class="header__nav__elementor--item header__nav__elementor--bars">
-                        <i class="fa-solid fa-bars"></i>
+                <div id="cart" class="empty">
+                    <div class="header__nav__elementor--item notify" data-count="0">
+                        <i class="fas fa-shopping-cart mt-2 fs-3"></i>
                     </div>
                 </div>
             </div>
@@ -70,15 +101,15 @@
                 <div class="footer-section">
                     <h3>Quick Links</h3>
                     <ul class="footer-links">
-                        <li><a href="/">New Arrivals</a></li>
-                        <li><a href="/">Bestsellers</a></li>
-                        <li><a href="/all-books?category=Văn học">Văn học</a></li>
-                        <li><a href="/all-books?category=Ngoại ngữ">Ngoại ngữ</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Bestsellers</a></li>
+                        <li><a href="#">Văn học</a></li>
+                        <li><a href="#">Ngoại ngữ</a></li>
                         <li>
-                            <a href="/all-books?category=Khoa học - Công nghệ">Khoa học - Công nghệ</a>
+                            <a href="#">Khoa học - Công nghệ</a>
                         </li>
                         <li>
-                            <a href="/all-books?category=Y học - Sức khỏe">Y học - Sức khỏe</a>
+                            <a href="#">Y học - Sức khỏe</a>
                         </li>
                     </ul>
                 </div>

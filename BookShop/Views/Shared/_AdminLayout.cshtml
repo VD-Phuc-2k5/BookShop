@@ -95,17 +95,37 @@
                                     <i class="fa-solid fa-user"></i>
                                 </div>
                                 <div class="d-none d-md-block">
-                                    <div class="fw-semibold">Admin</div>
-                                    <small class="opacity-75">Administrator</small>
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                        <div class="fw-semibold">@User.Identity.Name</div>
+                                        <small class="opacity-75">@(User.IsInRole("Admin") ? "Admin" : "Customer")</small>
+                                    }
                                 </div>
                                 <i class="fa-solid fa-chevron-down d-none d-md-block ms-2"></i>
                             </div>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">
-                                        <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
-                                    </a>
-                                </li>
+                                @if (!User.Identity.IsAuthenticated)
+                                {
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="@Url.Action("Login", "Account")">
+                                            <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng nhập
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="@Url.Action("Register", "Account")">
+                                            <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng Ký
+                                        </a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">
+                                            <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
+                                        </a>
+                                    </li>
+                                }
+
                             </ul>
                         </div>
                     </div>

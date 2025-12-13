@@ -9,6 +9,7 @@ using BookShop.Models;
 namespace BookShop.Controllers
 {
     [RoutePrefix("Admin/Author")]
+    [Authorize(Roles = "Admin")]
     public class AuthorController : Controller
     {
         private readonly BookShopDbContext db = new BookShopDbContext();

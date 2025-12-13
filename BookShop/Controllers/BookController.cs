@@ -19,6 +19,7 @@ using BookShop.Models.ViewModels;
 namespace BookShop.Controllers
 {
     [RoutePrefix("Admin/Book")]
+    [Authorize(Roles = "Admin")]
     public class BookController : Controller
     {
         private readonly BookShopDbContext db = new BookShopDbContext();
