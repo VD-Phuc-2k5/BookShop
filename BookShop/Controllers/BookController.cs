@@ -18,6 +18,7 @@ using BookShop.Models.ViewModels;
 
 namespace BookShop.Controllers
 {
+    [RoutePrefix("Admin/Book")]
     public class BookController : Controller
     {
         private readonly BookShopDbContext db = new BookShopDbContext();
@@ -57,6 +58,7 @@ namespace BookShop.Controllers
             }
         }
 
+        [Route("")]
         public ActionResult Index(
             string searchTerm = "",
             string sortBy = "date_new",
@@ -138,6 +140,7 @@ namespace BookShop.Controllers
             return PartialView("_PendingBooks", books);
         }
 
+        [Route("Create")]
         public ActionResult Create()
         {
             List<Book> pendingBooks = Session["PendingBooks"] as List<Book>;
@@ -157,27 +160,24 @@ namespace BookShop.Controllers
         }
 
         [HttpPost]
+        [Route("Create")]
         public ActionResult Create([ModelBinder(typeof(BinderBook))] Book book, List<int> AuthorIds)
         {
-            // Validate authorIds
-            if (AuthorIds == null || !AuthorIds.Any())
-            {
-                Response.StatusCode = 400;
-                return Json(new { message = "Vui lòng chọn ít nhất một tác giả!" });
-            }
+            List<string> errors = new List<string>();
 
-            // Validate authors exist
-            bool allAuthorsExist = AuthorIds.All(id => db.authors.Any(a => a.Id == id));
-            if (!allAuthorsExist)
-            {
-                Response.StatusCode = 400;
-                return Json(new { message = "Một số tác giả không tồn tại!" });
-            }
+            bool isInvalid =
+                AuthorIds == null || !AuthorIds.Any()
+                || !AuthorIds.All(id => db.authors.Any(a => a.Id == id))
+                || string.IsNullOrWhiteSpace(book.Name)
+                || book.Price <= 0
+                || book.CoverImageUrl == null
+                || book.GenreId <= 0
+                || book.PublicationDate == null;
 
-            if (!ModelState.IsValid || book.PublicationDate == null || book.CoverImageUrl == null || book.Price <= 0 || book.GenreId <= 0)
+            if (isInvalid)
             {
                 Response.StatusCode = 400;
-                return Json(new { message = "Thông tin cung cấp không hợp lệ!" });
+                return Json(new { message = "Thông tin sách không hợp lệ!" });
             }
 
             ModelState.Clear();
@@ -243,6 +243,7 @@ namespace BookShop.Controllers
             return RedirectToAction("Index");
         }
 
+        [Route("Update/{id:int}")]
         public ActionResult Update(int id = -1)
         {
             Book book = db.books.Find(id);
@@ -264,6 +265,7 @@ namespace BookShop.Controllers
         }
 
         [HttpPost]
+        [Route("Update/{id:int}")]
         public ActionResult Update([ModelBinder(typeof(BinderBook))] Book newBook, List<int> AuthorIds, int id = -1)
         {
             Book oldBook = db.books.Find(id);
@@ -318,6 +320,7 @@ namespace BookShop.Controllers
             return RedirectToAction("Index");
         }
 
+        [Route("Delete/{id:int}")]
         public ActionResult Delete(int id = -1)
         {
             Book book = db.books.Find(id);
@@ -341,6 +344,7 @@ namespace BookShop.Controllers
             return RedirectToAction("Index");
         }
 
+        [Route("Trash")]
         public ActionResult Trash()
         {
             List<Book> books = db.books.Where(r => r.IsDeleted == true).ToList();
@@ -371,6 +375,7 @@ namespace BookShop.Controllers
             return RedirectToAction("Trash");
         }
 
+        [Route("Detail/{id:int}")]
         public ActionResult Detail(int id = 0)
         {
             Book book = db.books.Where(r => r.Id == id).FirstOrDefault();

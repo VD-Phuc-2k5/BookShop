@@ -256,7 +256,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Attributes\" />
     <Folder Include="Images\CoverImages\" />
   </ItemGroup>
   <ItemGroup>

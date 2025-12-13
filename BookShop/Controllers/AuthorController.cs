@@ -8,22 +8,26 @@ using BookShop.Models;
 
 namespace BookShop.Controllers
 {
+    [RoutePrefix("Admin/Author")]
     public class AuthorController : Controller
     {
-        private readonly BookShopDbContext db = new BookShopDbContext(); 
+        private readonly BookShopDbContext db = new BookShopDbContext();
         // GET: Author
+        [Route("")]
         public ActionResult Index()
         {
             List<Author> authors = db.authors.ToList();
             return View(authors);
         }
 
+        [Route("Create")]
         public ActionResult Create()
         {
             return View();
         }
 
         [HttpPost]
+        [Route("Create")]
         public ActionResult Create(AuthorDto authorDto)
         {
             if (!ModelState.IsValid)
@@ -40,6 +44,7 @@ namespace BookShop.Controllers
             return View();
         }
 
+        [Route("Update/{id:int}")]
         public ActionResult Update(int id = 0)
         {
             Author author = db.authors.Where(r => r.Id == id).FirstOrDefault();
@@ -51,6 +56,7 @@ namespace BookShop.Controllers
         }
 
         [HttpPost]
+        [Route("Update/{id:int}")]
         public ActionResult Update(Author newAuthor, int id = 0)
         {
             Author currentAuthor = db.authors.Where(r => r.Id == id).FirstOrDefault();
@@ -64,6 +70,7 @@ namespace BookShop.Controllers
             return RedirectToAction("Index");
         }
 
+        [Route("Delete/{id:int}")]
         public ActionResult Delete(int id = 0)
         {
             Author author = db.authors.Where(r => r.Id == id).FirstOrDefault();
@@ -75,6 +82,7 @@ namespace BookShop.Controllers
         }
 
         [HttpPost]
+        [Route("Delete/{id:int}")]
         public ActionResult Delete(Author author)
         {
             Author authorDb = db.authors.Where(r => r.Id == author.Id).FirstOrDefault();
