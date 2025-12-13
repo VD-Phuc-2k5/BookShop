@@ -8,22 +8,26 @@ using BookShop.Models;
 
 namespace BookShop.Controllers
 {
+    [RoutePrefix("Admin/Genre")]
     public class GenreController : Controller
     {
         private readonly BookShopDbContext db = new BookShopDbContext();
         // GET: Genre
+        [Route("")]
         public ActionResult Index()
         {
             List<Genre> genres = db.genres.ToList();
             return View(genres);
         }
 
+        [Route("Create")]
         public ActionResult Create()
         {
             return View();
         }
 
         [HttpPost]
+        [Route("Create")]
         public ActionResult Create(GenreDto genreDto)
         {
             List <Genre> genres = db.genres.ToList();
@@ -47,7 +51,8 @@ namespace BookShop.Controllers
             ViewBag.CreateStatus = true;
             return View();
         }
-        
+
+        [Route("Update/{id:int}")]        
         public ActionResult Update(int id = 0)
         {
             Genre genre = db.genres.Where(r => r.Id == id).FirstOrDefault();
@@ -59,6 +64,7 @@ namespace BookShop.Controllers
         }
 
         [HttpPost]
+        [Route("Update/{id:int}")]
         public ActionResult Update(Genre newGenre, int id = 0)
         {
             Genre currentGenre = db.genres.Where(r => r.Id == id).FirstOrDefault();
@@ -72,6 +78,7 @@ namespace BookShop.Controllers
             return RedirectToAction("Index");
         }
 
+        [Route("Delete/{id:int}")]
         public ActionResult Delete(int id = 0)
         {
             Genre genre = db.genres.Where(r => r.Id == id).FirstOrDefault();
@@ -83,6 +90,7 @@ namespace BookShop.Controllers
         }
 
         [HttpPost]
+        [Route("Delete/{id:int}")]
         public ActionResult Delete(Genre genre)
         {
             Genre genreDb = db.genres.Where(r => r.Id == genre.Id).FirstOrDefault();
