@@ -60,6 +60,20 @@
                         }
                         else
                         {
+                            if (User.IsInRole("Admin"))
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="@Url.Action("Index", "Book")">
+                                        Dashboard
+                                    </a>
+                                </li>
+                            }
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("Index", "Profile")">
+                                   Profile
+                                </a>
+                            </li>
+                            <hr />
                             <li>
                                 <a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">
                                     <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất

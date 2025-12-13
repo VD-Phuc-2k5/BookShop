@@ -138,10 +138,6 @@ body {
     transition: background 0.3s ease;
 }
 
-.user-dropdown:hover {
-    background: rgba(255,255,255,0.1);
-}
-
 .user-avatar {
     width: 35px;
     height: 35px;
@@ -373,4 +369,22 @@ body {
 
 .dropdown-item:active {
     background: var(--green-color);
+}
+
+/* Scrollbar styling */
+#mainContent::-webkit-scrollbar {
+    width: 4px;
+}
+
+#mainContent::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+#mainContent::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+#mainContent::-webkit-scrollbar-thumb:hover {
+    background: #4ab87d;
 }
