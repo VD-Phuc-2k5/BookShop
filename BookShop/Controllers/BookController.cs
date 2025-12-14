@@ -15,6 +15,7 @@ using BookShop.Models;
 using BookShop.Models.CustomBinder;
 using BookShop.Models.DTOs;
 using BookShop.Models.ViewModels;
+using System.Data.Entity;
 
 namespace BookShop.Controllers
 {

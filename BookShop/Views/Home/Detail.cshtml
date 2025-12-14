@@ -5,21 +5,20 @@
     var authors = Model.BookAuthors != null ? string.Join(", ", Model.BookAuthors.Select(ba => ba.Author.Name)) : "Chưa rõ tác giả";
     var avgRating = 4.5;
     var reviewCount = 128;
-    var stockQuantity = 50;
 }
 
 <!-- Main Product Section -->
 <div class="product-section container pt-3" style="margin-top: 94px;">
     <div class="row">
         <div class="col-lg-5 col-12">
-            <img src="@Url.Content(Model.CoverImageUrl)" alt="@Model.Name" class="img-fluid w-100" />
+            <img src="@Url.Content(Model.CoverImageUrl)" alt="@Model.Name" class="img-fluid w-100 h-100 shadow-sm border-2 rounded-4" style="border: 1px solid #efefef;" />
         </div>
 
         <!-- Product Details -->
-        <div class="col-lg-7 col-12 product-details">
-            <nav class="breadcrumb" style="color: var(--green-color);">
+        <div class="col-lg-7 col-12 product-details shadow-sm border-1 rounded-4 p-0" style="border: 1px solid #efefef;">
+            <nav class="breadcrumb px-2" style="color: var(--green-color);">
                 <div class="container">
-                    <div class="breadcrumb-list">
+                    <div class="breadcrumb-list w-100">
                         <a href="@Url.Action("Index", "Home")" class="breadcrumb-link" style="color: var(--green-color);">Trang chủ</a>
                         <span>/</span>
                         <a href="@Url.Action("Index", "Home")" class="breadcrumb-link" style="color: var(--green-color);">Sách</a>
@@ -33,7 +32,7 @@
             </nav>
 
             <div>
-                <h1 class="product-title">@Model.Name</h1>
+                <h1 class="product-title px-4">@Model.Name</h1>
                 @if (string.IsNullOrEmpty(authors))
                 {
                     <p class="product-author @(string.IsNullOrEmpty(authors) ? "no-author" : "")">
@@ -44,12 +43,12 @@
             </div>
 
             <!-- Price -->
-            <div class="price-container">
+            <div class="price-container px-4">
                 <span class="current-price">@Model.Price.ToString("N0") đ</span>
             </div>
 
             <!-- Rating -->
-            <div class="rating-container">
+            <div class="rating-container px-4">
                 @for (int i = 1; i <= 5; i++)
                 {
                     if (i <= Math.Floor(avgRating))
@@ -69,7 +68,7 @@
             </div>
 
             <!-- Quantity Selector -->
-            <div class="quantity-section">
+            <div class="quantity-section px-4">
                 <label class="quantity-label">Số lượng:</label>
                 <div class="quantity-controls">
                     <button type="button" class="quantity-btn" onclick="decreaseQuantity()">-</button>
@@ -79,8 +78,7 @@
             </div>
 
             <!-- Stock Status -->
-
-            <div class="stock-status">
+            <div class="stock-status px-4">
                 @if (Model.Stock == 0)
                 {
                     <span class="stock-indicator bg-danger"></span>
@@ -125,7 +123,7 @@
     </div>
 
     <!-- Description Section -->
-    <section class="description-section">
+    <section class="description-section" style="border: 1px solid #cecece;">
         <h2 class="description-title">Mô tả sản phẩm</h2>
         <div class="description-text collapsed" id="descriptionText">
             @if (Model.Description.Any())
@@ -141,7 +139,7 @@
                 <p>Không có mô tả cho sản phẩm này!</p>
             }
         </div>
-       
+
     </section>
 </div>
 
@@ -152,6 +150,10 @@
     </div>
 </div>
 
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
 <script>
     function increaseQuantity() {
         const quantityInput = document.getElementById("quantity");
@@ -187,7 +189,7 @@
     }
 
     function addToCart(bookId) {
-        const quantity = parseInt(document.getElementById("quantity").value);
+        const quantity = parseInt(document.getElementById("quantity").value) || 1;
 
         $.ajax({
             url: '@Url.Action("AddToCart", "Cart")',
@@ -217,6 +219,75 @@
             success: function(count) {
                 $('.cart-count').text(count);
             }
+        });
+    }
+
+    $(document).ready(function() {
+        loadRelatedProducts();
+    });
+
+    function loadRelatedProducts() {
+        const currentBookId = @Model.Id;
+        const currentGenreId = @Model.GenreId;
+
+        $.ajax({
+            url: `/api/Books/Related/${currentBookId}/${currentGenreId}`,
+            type: 'GET',
+            success: function(books) {
+                displayRelatedProducts(books);
+            },
+            error: function() {
+                console.error('Không thể tải sản phẩm liên quan');
+                $('#related-products-container').html('<div class="col-12 text-center text-muted">Không thể tải sản phẩm liên quan</div>');
+            }
+        });
+    }
+
+    function displayRelatedProducts(books) {
+        const container = $('#related-products-container');
+        container.empty();
+
+        if (books.length === 0) {
+            container.html('<div class="col-12 text-center text-muted">Không có sản phẩm liên quan</div>');
+            return;
+        }
+
+        books.forEach(function(book) {
+            let authorsHtml = '';
+            if (book.BookAuthors && book.BookAuthors.length > 0) {
+                const authorNames = book.BookAuthors.map(ba => ba.Author.Name).join(', ');
+                authorsHtml = `<p class="text-muted small line-2 mb-2">${authorNames}</p>`;
+            }
+
+            // Xử lý đường dẫn hình ảnh
+            const imageUrl = book.CoverImageUrl.startsWith('http')
+                ? book.CoverImageUrl
+                : '@Url.Content("~")' + book.CoverImageUrl.replace(/^~\//, '').replace(/\\/g, '/');
+
+            // Kiểm tra role Customer để hiển thị nút thêm giỏ hàng
+            const isCustomer = '@User.IsInRole("Customer")' === 'True';
+            const addToCartBtn = isCustomer
+                ? `<button onclick="addToCart(${book.Id})" class="btn btn-sm text-white add-to-cart-btn" style="background:var(--green-color)">Thêm vào giỏ</button>`
+                : '';
+
+            const productCard = `
+                <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
+                    <div class="card h-100 shadow-sm d-flex flex-column">
+                        <img src="${imageUrl}" class="card-img-top" style="height:220px;object-fit:contain" alt="${book.Name}" />
+                        <div class="card-body px-2 d-flex flex-column flex-grow-1">
+                            <h6 class="line-2 mb-2">${book.Name}</h6>
+                            ${authorsHtml}
+                            <p class="fw-bold text-success mb-3">${book.Price.toLocaleString('vi-VN')} ₫</p>
+                            <div class="d-grid gap-2 mt-auto">
+                                <a href="/Home/Detail/${book.Id}" class="btn btn-outline-success btn-sm">Xem chi tiết</a>
+                                ${addToCartBtn}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.append(productCard);
         });
     }
 </script>
