@@ -181,6 +181,8 @@
     <Content Include="Images\Icons\logo.png" />
     <Content Include="Images\mentor-top-image.jpg" />
     <Content Include="Images\no-image.jpg" />
+    <Content Include="Images\Team\1.jpg" />
+    <Content Include="Images\Team\2.jpg" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -206,6 +208,7 @@
     <Compile Include="ApiControllers\BooksController.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AboutUsController.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AuthorController.cs" />
     <Compile Include="Controllers\BookController.cs" />
@@ -390,6 +393,7 @@
     <Content Include="Views\OrderManagement\Details.cshtml" />
     <Content Include="Views\OrderManagement\Edit.cshtml" />
     <Content Include="Views\OrderManagement\Delete.cshtml" />
+    <Content Include="Views\AboutUs\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

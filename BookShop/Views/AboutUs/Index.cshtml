@@ -1,0 +1,700 @@
+﻿@{
+    ViewBag.Title = "Giới thiệu dự án";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background: #f8f9fa;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        color: white;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .hero-content .subtitle {
+        font-size: 1.3rem;
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.95;
+        line-height: 1.8;
+    }
+
+    /* SECTION STYLES */
+    .content-section {
+        padding: 80px 0;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 15px;
+    }
+
+    .section-header p {
+        font-size: 1.1rem;
+        color: #718096;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* FEATURE CARDS */
+    .feature-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        height: 100%;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        font-size: 2rem;
+        color: white;
+    }
+
+    .feature-card h4 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 15px;
+    }
+
+    .feature-card p {
+        color: #718096;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* PROGRESS SECTION */
+    .progress-section {
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    }
+
+    .progress-item {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        transition: all 0.3s ease;
+    }
+
+    .progress-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .progress-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3748;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .progress-title i {
+        color: #27ae60;
+    }
+
+    .progress-percent {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #27ae60;
+    }
+
+    .progress-bar-container {
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+        border-radius: 10px;
+        transition: width 1.5s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .progress-bar-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: shimmer 2s infinite;
+    }
+
+    @@keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+
+    .progress-status {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #718096;
+    }
+
+    .status-complete {
+        color: #27ae60;
+        font-weight: 600;
+    }
+
+    .status-progress {
+        color: #f39c12;
+        font-weight: 600;
+    }
+
+    /* TECH STACK */
+    .tech-section {
+        background: white;
+    }
+
+    .tech-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        padding: 15px 30px;
+        border-radius: 50px;
+        margin: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        font-weight: 600;
+        color: #27ae60;
+        border: 2px solid #27ae60;
+        transition: all 0.3s ease;
+    }
+
+    .tech-badge:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        background: #27ae60;
+        color: white;
+    }
+
+    /* TEAM SECTION */
+    .team-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .team-member {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .member-photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 20px;
+        border: 5px solid #27ae60;
+        box-shadow: 0 10px 40px rgba(39, 174, 96, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .team-member:hover .member-photo {
+        transform: scale(1.05);
+        box-shadow: 0 15px 50px rgba(39, 174, 96, 0.4);
+    }
+
+    .member-name {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 8px;
+    }
+
+    .member-role {
+        color: #27ae60;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    /* ROLES SECTION */
+    .role-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        height: 100%;
+        border-left: 5px solid #27ae60;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    .role-card h4 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #27ae60;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .role-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .role-card li {
+        padding: 12px 0;
+        color: #4a5568;
+        font-size: 1.05rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .role-card li:last-child {
+        border-bottom: none;
+    }
+
+    .role-card li i {
+        color: #27ae60;
+        font-size: 1.1rem;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        padding: 80px 0;
+        text-align: center;
+        color: white;
+    }
+
+    .cta-section h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .cta-section p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+
+    .btn-cta {
+        background: white;
+        color: #27ae60;
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+</style>
+
+<!-- HERO -->
+<section class="hero-section py-4 flex-column justify-content-center align-content-center" style="height: 400px; margin-top: 100px;">
+    <div class="container">
+        <div class="hero-content">
+            <h1 data-aos="fade-down"><i class="fas fa-book-open"></i> BookShop Online</h1>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="100">
+                Hệ thống quản lý và bán sách trực tuyến được xây dựng bằng ASP.NET MVC,
+                mang đến trải nghiệm mua sắm sách hiện đại và tiện lợi cho người dùng.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="content-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Tính Năng Chính</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h4>Trang chủ & Danh mục</h4>
+                    <p>
+                        Hiển thị sách nổi bật, phân loại theo thể loại,
+                        tác giả với giao diện thân thiện và dễ sử dụng.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>Tìm kiếm & Lọc</h4>
+                    <p>
+                        Tìm kiếm sách theo tên, tác giả, thể loại, phân trang.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>Đăng nhập & Phân quyền</h4>
+                    <p>
+                        Hệ thống xác thực người dùng an toàn,
+                        phân quyền rõ ràng giữa User và Admin.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h4>Giỏ hàng</h4>
+                    <p>
+                        Thêm, xóa, cập nhật số lượng sách trong giỏ.
+                        Tính toán tổng tiền tự động và chính xác.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4>Đặt hàng & Thanh toán</h4>
+                    <p>
+                        Quy trình đặt hàng đơn giản, theo dõi trạng thái
+                        đơn hàng từ khi đặt đến khi giao.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h4>Quản trị hệ thống</h4>
+                    <p>
+                        Admin quản lý sách, người dùng, đơn hàng.
+                        Dashboard thống kê trực quan và dễ quản lý.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WORK DISTRIBUTION -->
+<section class="content-section progress-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Phân Công Công Việc</h2>
+        </div>
+
+        <div class="row g-4">
+            <!-- Member 1 -->
+            <div class="col-lg-6">
+                <div style="background: white; border-radius: 20px; padding: 35px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); height: 100%;">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h4 style="color: #2d3748; font-weight: 700; margin-bottom: 5px;">Phạm Đình Minh Hiếu</h4>
+                        <p style="color: #27ae60; font-weight: 600;"><i class="fas fa-code"></i> Nhóm trưởng</p>
+                    </div>
+
+                    <div class="progress-item" data-aos="fade-right" data-aos-delay="100">
+                        <div class="progress-header">
+                            <div class="progress-title">
+                                <i class="fas fa-home"></i>
+                                <span>Giao diện & Trang chủ</span>
+                            </div>
+                            <div class="progress-percent">100%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="status-complete">Hoàn thành</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item" data-aos="fade-right" data-aos-delay="200">
+                        <div class="progress-header">
+                            <div class="progress-title">
+                                <i class="fas fa-users"></i>
+                                <span>Đăng ký & Đăng nhập</span>
+                            </div>
+                            <div class="progress-percent">100%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="status-complete">Hoàn thành</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item" data-aos="fade-right" data-aos-delay="300">
+                        <div class="progress-header">
+                            <div class="progress-title">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Giỏ hàng</span>
+                            </div>
+                            <div class="progress-percent">100%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="status-complete">Hoàn thành</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="col-lg-6">
+                <div style="background: white; border-radius: 20px; padding: 35px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); height: 100%;">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h4 style="color: #2d3748; font-weight: 700; margin-bottom: 5px;">Võ Đức Phúc</h4>
+                        <p style="color: #27ae60; font-weight: 600;"><i class="fas fa-server"></i> Thành viên</p>
+                    </div>
+
+                    <div class="progress-item" data-aos="fade-left" data-aos-delay="100">
+                        <div class="progress-header">
+                            <div class="progress-title">
+                                <i class="fas fa-book"></i>
+                                <span>Quản lý sản phẩm</span>
+                            </div>
+                            <div class="progress-percent">100%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="status-complete">Hoàn thành</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item" data-aos="fade-left" data-aos-delay="200">
+                        <div class="progress-header">
+                            <div class="progress-title">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Thanh toán & Đơn hàng</span>
+                            </div>
+                            <div class="progress-percent">100%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="status-complete">Hoàn thành</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-item" data-aos="fade-left" data-aos-delay="300">
+                        <div class="progress-header">
+                            <div class="progress-title">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Quản trị & Web API</span>
+                            </div>
+                            <div class="progress-percent">100%</div>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="status-complete">Hoàn thành</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section class="content-section team-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Thành Viên Nhóm</h2>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-5" data-aos="zoom-in" data-aos-delay="100">
+                <div class="team-member">
+                    <img src="~/Images/Team/1.jpg" alt="Thành viên 1" class="member-photo">
+                    <div class="member-name">Võ Đức Phúc</div>
+                    <div class="member-role"><i class="fas fa-code"></i>Thành viên</div>
+                </div>
+            </div>
+
+            <div class="col-md-5" data-aos="zoom-in" data-aos-delay="200">
+                <div class="team-member">
+                    <img src="~/Images/Team/2.jpg" alt="Thành viên 2" class="member-photo">
+                    <div class="member-name">Phạm Đình Minh Hiếu</div>
+                    <div class="member-role"><i class="fas fa-server"></i>Nhóm trưởng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROLES -->
+<section class="content-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2>Phân Quyền Hệ Thống</h2>
+            <p>Quyền hạn và chức năng của từng vai trò trong hệ thống</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-right">
+                <div class="role-card">
+                    <h4><i class="fas fa-user"></i> Người dùng (User)</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Xem danh sách sách và thông tin chi tiết</li>
+                        <li><i class="fas fa-check"></i> Tìm kiếm và lọc sách theo nhiều tiêu chí</li>
+                        <li><i class="fas fa-check"></i> Thêm sách vào giỏ hàng</li>
+                        <li><i class="fas fa-check"></i> Đặt hàng và thanh toán</li>
+                        <li><i class="fas fa-check"></i> Theo dõi lịch sử đơn hàng</li>
+                        <li><i class="fas fa-check"></i> Cập nhật thông tin cá nhân</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="role-card">
+                    <h4><i class="fas fa-user-shield"></i> Quản trị viên (Admin)</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Quản lý danh sách người dùng</li>
+                        <li><i class="fas fa-check"></i> Thêm, sửa, xóa sách và sản phẩm</li>
+                        <li><i class="fas fa-check"></i> Quản lý đơn hàng và cập nhật trạng thái</li>
+                        <li><i class="fas fa-check"></i> Quản lý tồn kho</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="content-section tech-section">
+    <div class="container">
+        <div class="section-header mb-2" data-aos="fade-up">
+            <h2>Công Nghệ Sử Dụng</h2>
+            <p>Những công nghệ hiện đại được áp dụng trong dự án</p>
+        </div>
+
+        <div class="text-center" data-aos="zoom-in">
+            <span class="tech-badge"><i class="fab fa-microsoft"></i> ASP.NET MVC</span>
+            <span class="tech-badge"><i class="fas fa-code"></i> C#</span>
+            <span class="tech-badge"><i class="fas fa-database"></i> Entity Framework</span>
+            <span class="tech-badge"><i class="fas fa-server"></i> SQL Server</span>
+            <span class="tech-badge"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="tech-badge"><i class="fab fa-js"></i> jQuery</span>
+            <span class="tech-badge"><i class="fas fa-sync"></i> AJAX</span>
+            <span class="tech-badge"><i class="fas fa-plug"></i> Web API</span>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div data-aos="fade-up">
+            <h3><i class="fas fa-book-reader"></i> Bắt đầu mua sắm sách ngay hôm nay!</h3>
+            <p>Khám phá hàng ngàn đầu sách với giá ưu đãi</p>
+            <a href="/" class="btn btn-cta">
+                <i class="fas fa-arrow-right"></i>
+                Khám phá ngay
+            </a>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+</script>

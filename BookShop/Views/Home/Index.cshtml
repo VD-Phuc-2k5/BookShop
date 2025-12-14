@@ -184,7 +184,7 @@
                 <h3>READ MORE, OFTEN</h3>
                 <h1>Paperbacks in Saigon</h1>
                 <div>
-                    <a class="text-white text-uppercase" href="#">About us</a>
+                    <a class="text-white text-uppercase" href="@Url.Action("Index", "AboutUs")">About us</a>
                     @if (!User.Identity.IsAuthenticated)
                     {
                         <a class="text-white text-uppercase" href="@Url.Action("Register", "Account")">Register</a>
