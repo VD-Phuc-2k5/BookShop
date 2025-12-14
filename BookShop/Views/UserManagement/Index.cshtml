@@ -1,0 +1,48 @@
+﻿@model IEnumerable<BookShop.Identity.AppUser>
+@{
+    ViewBag.Title = "Danh Sách Người Dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    @Html.ActionLink("Thêm người dùng", "Create", "UserManagement", null, new { @class = "btn primary-btn" })
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User Name</th>
+            <th>Full Name</th>
+            <th>Created Date</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Address</th>
+            <th>Thao tác</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserName</td>
+                <td>@user.FullName</td>
+                <td>@(user.CreatedDate.HasValue ? user.CreatedDate.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                <td>@user.Email</td>
+                <td>@user.PhoneNumber</td>
+                <td>@user.Address</td>
+                <td>
+                    <a href="@Url.Action("Edit", "UserManagement", new { id = user.Id })"
+                       class="btn btn-sm btn-primary" title="Sửa">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                    <a href="@Url.Action("Delete", "UserManagement", new { id = user.Id })"
+                       class="btn btn-sm btn-danger" title="Xóa">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

@@ -58,8 +58,18 @@
                         </li>
 
                         <li class="menu-item">
+                            <a href="@Url.Action("Index", "UserManagement")"
+                               class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "Index" && ViewContext.RouteData.Values["Controller"].ToString() == "UserManagement" ? "active" : "")">
+                                <span class="menu-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <span class="menu-text">Quản lý người dùng</span>
+                            </a>
+                        </li>
+
+                        <li class="menu-item">
                             <a href="@Url.Action("StockManagement", "Book")"
-                                class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "StockManagement" && ViewContext.RouteData.Values["Controller"].ToString() == "Book" ? "active" : "")">
+                               class="menu-link @(ViewContext.RouteData.Values["Action"].ToString() == "StockManagement" && ViewContext.RouteData.Values["Controller"].ToString() == "Book" ? "active" : "")">
                                 <span class="menu-icon">
                                     <i class="fa-solid fa-box"></i>
                                 </span>

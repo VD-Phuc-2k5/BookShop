@@ -4,88 +4,274 @@
     Layout = "~/Views/Shared/_RootLayout.cshtml";
 }
 
-<div class="container py-4" style="margin-top: 100px;">
-    <div class="row mb-3">
+<style>
+    :root {
+        --primary-color: #5CD799;
+        --primary-hover: #4bc085;
+        --bg-light: #f8f9fa;
+        --border-color: #e0e0e0;
+        --text-dark: #333;
+        --text-muted: #6c757d;
+    }
+
+    .profile-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 15px;
+        margin-top: 100px;
+    }
+
+    .profile-sidebar {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .profile-sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: var(--text-dark);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border-color);
+        transition: all 0.3s;
+    }
+
+    .profile-sidebar a:last-child {
+        border-bottom: none;
+    }
+
+    .profile-sidebar a i {
+        margin-right: 10px;
+        font-size: 18px;
+    }
+
+    .profile-sidebar a:hover {
+        background: var(--bg-light);
+    }
+
+    .profile-sidebar a.active {
+        background: var(--primary-color);
+        color: white;
+        font-weight: 500;
+    }
+
+    .profile-content {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 30px;
+    }
+
+    .profile-header {
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--primary-color);
+    }
+
+    .profile-header h3 {
+        margin: 0;
+        color: var(--text-dark);
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .alert {
+        padding: 12px 20px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        background: #d1f4e0;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(92, 215, 153, 0.1);
+    }
+
+    .form-control-static {
+        background: var(--bg-light);
+        color: var(--text-muted);
+        cursor: not-allowed;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .btn-primary {
+        background: var(--primary-color);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+    }
+
+    .btn-primary i {
+        font-size: 16px;
+    }
+
+    @@media (max-width: 768px) {
+        .profile-container {
+            margin-top: 80px;
+            padding: 15px 10px;
+        }
+
+        .profile-content {
+            padding: 20px 15px;
+        }
+
+        .profile-header h3 {
+            font-size: 20px;
+        }
+
+        .form-label {
+            font-size: 13px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 12px 20px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .profile-sidebar a {
+            padding: 12px 15px;
+            font-size: 14px;
+        }
+
+        .profile-sidebar a i {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="profile-container">
+    <div class="row">
         <div class="col-md-3">
-            <div class="list-group">
-                <a href="@Url.Action("Index", "Profile")" class="list-group-item active border-0" style="background: var(--green-color);">
-                    <i class="glyphicon glyphicon-user"></i> Thông tin cá nhân
+            <div class="profile-sidebar">
+                <a href="@Url.Action("Index", "Profile")" class="active">
+                    <i class="glyphicon glyphicon-user"></i>
+                    <span>Thông tin cá nhân</span>
                 </a>
-                <a href="@Url.Action("ChangePassword", "Profile")" class="list-group-item">
-                    <i class="glyphicon glyphicon-lock"></i> Đổi mật khẩu
+                <a href="@Url.Action("ChangePassword", "Profile")">
+                    <i class="glyphicon glyphicon-lock"></i>
+                    <span>Đổi mật khẩu</span>
                 </a>
             </div>
         </div>
 
         <div class="col-md-9">
-            <div class="panel panel-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title mt-3 mt-md-0">Thông tin cá nhân</h3>
+            <div class="profile-content">
+                <div class="profile-header">
+                    <h3>Thông tin cá nhân</h3>
                 </div>
-                <div class="panel-body">
-                    @if (TempData["SuccessMessage"] != null)
-                    {
-                        <div class="alert alert-info alert-dismissible fade show" role="alert" id="auto-alert">
-                            @TempData["SuccessMessage"]
-                        </div>
-                        <script>
-                            setTimeout(() => {
-                                const alert = document.getElementById("auto-alert");
-                                if (alert) {
-                                    alert.classList.remove("show");
-                                    setTimeout(() => alert.remove(), 300);
-                                }
-                            }, 1000);
-                        </script>
-                    }
 
-                    @using (Html.BeginForm("Edit", "Profile", FormMethod.Post, new { @class = "form-horizontal" }))
-                    {
-                        @Html.AntiForgeryToken()
-                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert" role="alert" id="auto-alert">
+                        @TempData["SuccessMessage"]
+                    </div>
+                    <script>
+                        setTimeout(() => {
+                            const alert = document.getElementById("auto-alert");
+                            if (alert) {
+                                alert.style.opacity = '0';
+                                alert.style.transition = 'opacity 0.3s';
+                                setTimeout(() => alert.remove(), 300);
+                            }
+                        }, 1000);
+                    </script>
+                }
 
-                        <div class="form-group mb-2">
-                            @Html.LabelFor(m => m.Email, new { @class = "col-md-3 control-label" })
-                            <div class="col-md-9">
-                                <p class="form-control-static form-control">@Model.Email</p>
-                            </div>
-                        </div>
+                @using (Html.BeginForm("Edit", "Profile", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-                        <div class="form-group mb-2">
-                            @Html.LabelFor(m => m.FullName, new { @class = "col-md-3 control-label" })
-                            <div class="col-md-9">
-                                @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
-                                @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                        <p class="form-control form-control-static">@Model.Email</p>
+                    </div>
 
-                        <div class="form-group mb-2">
-                            @Html.LabelFor(m => m.PhoneNumber, new { @class = "col-md-3 control-label" })
-                            <div class="col-md-9">
-                                @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "Nhập số điện thoại" })
-                                @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.FullName, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
+                    </div>
 
-                        <div class="form-group mb-2">
-                            @Html.LabelFor(m => m.Address, new { @class = "col-md-3 control-label" })
-                            <div class="col-md-9">
-                                @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3, placeholder = "Nhập địa chỉ" })
-                                @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.PhoneNumber, new { @class = "form-label" })
+                        @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "Nhập số điện thoại" })
+                        @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                    </div>
 
-                        <div class="form-group mb-2">
-                            <div class="col-md-offset-3 col-md-9">
-                                <button type="submit" class="btn btn-primary mt-2">
-                                    <i class="glyphicon glyphicon-floppy-disk"></i> Lưu thay đổi
-                                </button>
-                            </div>
-                        </div>
-                    }
-                </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Address, new { @class = "form-label" })
+                        @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3, placeholder = "Nhập địa chỉ" })
+                        @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn-primary">
+                            <i class="glyphicon glyphicon-floppy-disk"></i>
+                            <span>Lưu thay đổi</span>
+                        </button>
+                    </div>
+                }
             </div>
         </div>
     </div>
 </div>
-

@@ -1,0 +1,41 @@
+﻿@model BookShop.Identity.AppUser
+@{
+    ViewBag.Title = "Xóa Người Dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="alert alert-warning">
+    Bạn có chắc chắn muốn xóa người dùng này?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>User Name</th>
+        <td>@Model.UserName</td>
+    </tr>
+    <tr>
+        <th>Full Name</th>
+        <td>@Model.FullName</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+    <tr>
+        <th>Phone Number</th>
+        <td>@Model.PhoneNumber</td>
+    </tr>
+    <tr>
+        <th>Address</th>
+        <td>@Model.Address</td>
+    </tr>
+</table>
+
+@using (Html.BeginForm("Delete", "UserManagement", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })
+}
