@@ -1,0 +1,32 @@
+﻿.home__banner__overlay__title {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 60px;
+    justify-content: end;
+    align-items: start;
+}
+
+.home__banner__overlay__title h1 {
+    font-size: clamp(3vw, 500%, 6vw);
+    margin-bottom: 25px;
+}
+
+.home__banner__overlay__title h1,
+.home__banner__overlay__title h3 {
+    color: var(--white-color);
+}
+
+.home__banner__overlay__title > div > a {
+    color: var(--white-color);
+    border-bottom: 2.5px solid var(--white-color);
+    padding: 2px 0;
+    font-weight: 600;
+    font-size: clamp(1vw, 100%, 3vw);
+    text-align: left;
+}
+
+.home__banner__overlay__title > div > a:hover {
+    color: #5cd799 !important;
+    border-bottom: 2.5px solid var(--green-color);
+}

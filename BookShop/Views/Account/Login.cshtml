@@ -1,0 +1,44 @@
+﻿@model BookShop.Models.ViewModels.LoginIndex
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<div class="container-fluid"
+     style="height: 100vh; display: flex; justify-content: center; align-items: center; margin-top: 94px; background: url('/Images/mentor-top-image.jpg')">
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "col-12 col-md-10 col-lg-4  shadow  p-4 rounded-3 border bg-white fade-in" }))
+    {
+        <h2 class="text-center fw-bold mb-4">Đăng Nhập</h2>
+        if (ViewBag.LoginStatus != null && ViewBag.LoginStatus == false)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert" id="auto-alert">
+                Đăng nhập không thành công!
+            </div>
+            <script>
+                setTimeout(() => {
+                    const alert = document.getElementById("auto-alert");
+                    if (alert) {
+                        alert.classList.remove("show");
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                }, 1000);
+            </script>
+        }
+        <div class="row">
+            <div class="col-12 mb-3">
+                @Html.LabelFor(m => m.UserName, new { @class = "fw-bold mb-1" })
+                @Html.TextBoxFor(m => m.UserName, new { placeholder = "Nhập tên đăng nhập", @class = "form-control shadow-none" })
+                @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-12 mb-3">
+                @Html.LabelFor(m => m.Password, new { @class = "fw-bold mb-1" })
+                @Html.PasswordFor(m => m.Password, new { placeholder = "Nhập mật khẩu", @class = "form-control shadow-none" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+    }
+</div>
+

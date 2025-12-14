@@ -1,0 +1,84 @@
+﻿@model BookShop.Models.Order
+@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<div class="container py-5" style="margin-top:100px">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <!-- Success Header -->
+            <div class="card shadow-sm text-center p-4 border-1">
+                <div class="mb-3">
+                    <i class="fa fa-check-circle" style="font-size: 72px; color: var(--green-color);"></i>
+                </div>
+                <h2 class="fw-bold" style="color: var(--green-color);">Đặt hàng thành công</h2>
+                <p class="text-muted mb-0">
+                    Cảm ơn bạn đã mua sắm tại cửa hàng của chúng tôi
+                </p>
+            </div>
+
+            <!-- Order Info -->
+            <div class="card shadow-sm mt-4 border-1">
+                <div class="card-header bg-light fw-bold">
+                    <i class="fa fa-info-circle"></i> Thông tin đơn hàng
+                </div>
+                <div class="card-body">
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted">Người nhận</div>
+                        <div class="col-7 fw-semibold">@Model.CustomerName</div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted">Email</div>
+                        <div class="col-7">@Model.CustomerEmail</div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-5 text-muted">Số điện thoại</div>
+                        <div class="col-7">@Model.CustomerPhone</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-5 text-muted">Địa chỉ giao hàng</div>
+                        <div class="col-7">@Model.ShippingAddress</div>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted">Trạng thái</span><br />
+                            <span class="badge bg-warning text-dark px-3 py-2">
+                                Chờ xử lý
+                            </span>
+                        </div>
+                        <div class="text-end">
+                            <span class="text-muted">Tổng tiền</span><br />
+                            <span class="fs-4 fw-bold text-danger">
+                                @Model.TotalAmount.ToString("N0") đ
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note -->
+            <div class="alert alert-info mt-4 small">
+                <i class="fa fa-phone"></i>
+                Chúng tôi sẽ liên hệ với bạn qua số
+                <strong>@Model.CustomerPhone</strong>
+                để xác nhận đơn hàng.
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex justify-content-end mt-4">
+                <a href="@Url.Action("OrderDetail","Order", new { id = Model.Id })"
+                   class="btn btn-primary">
+                   Xem chi tiết đơn hàng
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

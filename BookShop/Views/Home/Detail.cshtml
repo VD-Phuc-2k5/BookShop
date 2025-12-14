@@ -1,0 +1,222 @@
+﻿@model BookShop.Models.Book
+
+@{
+    ViewBag.Title = "Detail";
+    var authors = Model.BookAuthors != null ? string.Join(", ", Model.BookAuthors.Select(ba => ba.Author.Name)) : "Chưa rõ tác giả";
+    var avgRating = 4.5;
+    var reviewCount = 128;
+    var stockQuantity = 50;
+}
+
+<!-- Main Product Section -->
+<div class="product-section container pt-3" style="margin-top: 94px;">
+    <div class="row">
+        <div class="col-lg-5 col-12">
+            <img src="@Url.Content(Model.CoverImageUrl)" alt="@Model.Name" class="img-fluid w-100" />
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-lg-7 col-12 product-details">
+            <nav class="breadcrumb" style="color: var(--green-color);">
+                <div class="container">
+                    <div class="breadcrumb-list">
+                        <a href="@Url.Action("Index", "Home")" class="breadcrumb-link" style="color: var(--green-color);">Trang chủ</a>
+                        <span>/</span>
+                        <a href="@Url.Action("Index", "Home")" class="breadcrumb-link" style="color: var(--green-color);">Sách</a>
+                        <span>/</span>
+                        <a href="@Url.Action("Index", "Home", new { genreId = Model.GenreId })"
+                           class="breadcrumb-link" style="color: var(--green-color);">@Model.Genre.Name</a>
+                        <span>/</span>
+                        <span class="breadcrumb-current line-2">@Model.Name</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div>
+                <h1 class="product-title">@Model.Name</h1>
+                @if (string.IsNullOrEmpty(authors))
+                {
+                    <p class="product-author @(string.IsNullOrEmpty(authors) ? "no-author" : "")">
+                        By <span class="author-name" style="color: var(--green-color);">@authors</span>
+                    </p>
+                }
+
+            </div>
+
+            <!-- Price -->
+            <div class="price-container">
+                <span class="current-price">@Model.Price.ToString("N0") đ</span>
+            </div>
+
+            <!-- Rating -->
+            <div class="rating-container">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= Math.Floor(avgRating))
+                    {
+                        <span class="star-rating"><i class="fas fa-star"></i></span>
+                    }
+                    else if (i == Math.Ceiling(avgRating) && avgRating % 1 != 0)
+                    {
+                        <span class="star-rating"><i class="fas fa-star-half-alt"></i></span>
+                    }
+                    else
+                    {
+                        <span class="star-rating"><i class="far fa-star"></i></span>
+                    }
+                }
+                <span class="rating-count">(@reviewCount.ToString("N0") đánh giá)</span>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="quantity-section">
+                <label class="quantity-label">Số lượng:</label>
+                <div class="quantity-controls">
+                    <button type="button" class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                    <input type="number" id="quantity" value="1" min="1" max="10" class="quantity-input" />
+                    <button type="button" class="quantity-btn" onclick="increaseQuantity()">+</button>
+                </div>
+            </div>
+
+            <!-- Stock Status -->
+
+            <div class="stock-status">
+                @if (Model.Stock == 0)
+                {
+                    <span class="stock-indicator bg-danger"></span>
+                    <span class="stock-text text-danger" style="top: 10px; right: 10px;">Hết hàng</span>
+                }
+                else if (Model.Stock <= 5)
+                {
+                    <span class="stock-indicator bg-warning"></span>
+                    <span class="stock-text text-warning" style="top: 10px; right: 10px;">Sắp hết: @Model.Stock sản phẩm</span>
+                }
+                else
+                {
+                    <span class="stock-text" style="top: 10px; right: 10px;">Còn hàng: @Model.Stock sản phẩm</span>
+                }
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <div class="info-row">
+                    <span class="info-label">Thể loại:</span>
+                    <span class="info-value">@Model.Genre.Name</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Ngày xuất bản:</span>
+                    <span class="info-value">@(Model.PublicationDate?.ToString("dd/MM/yyyy") ?? "Chưa rõ")</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Mã sản phẩm:</span>
+                    <span class="info-value">#@Model.Id</span>
+                </div>
+            </div>
+
+            <!-- Add to Cart Button -->
+            @if (User.IsInRole("Customer"))
+            {
+                <button type="button" class="w-100 py-3 text-center text-white rounded-2" onclick="addToCart(@Model.Id)" style="background: var(--green-color);">
+                    <i class="fas fa-cart-shopping"></i>
+                    <span>Thêm vào giỏ hàng</span>
+                </button>
+            }
+        </div>
+    </div>
+
+    <!-- Description Section -->
+    <section class="description-section">
+        <h2 class="description-title">Mô tả sản phẩm</h2>
+        <div class="description-text collapsed" id="descriptionText">
+            @if (Model.Description.Any())
+            {
+                @Html.Raw(Model.Description)
+                <button type="button" class="read-more-btn" id="readMoreBtn" onclick="toggleDescription()" style="color: var(--green-color);">
+                    <i class="fas fa-chevron-down"></i>
+                    <span>Xem thêm</span>
+                </button>
+            }
+            else
+            {
+                <p>Không có mô tả cho sản phẩm này!</p>
+            }
+        </div>
+       
+    </section>
+</div>
+
+<!-- Related Products Section -->
+<div class="related-section container">
+    <h2 class="related-title">Sản phẩm liên quan</h2>
+    <div class="row" id="related-products-container">
+    </div>
+</div>
+
+<script>
+    function increaseQuantity() {
+        const quantityInput = document.getElementById("quantity");
+        const currentValue = parseInt(quantityInput.value);
+        const maxValue = parseInt(quantityInput.max);
+        if (currentValue < maxValue) {
+            quantityInput.value = currentValue + 1;
+        }
+    }
+
+    function decreaseQuantity() {
+        const quantityInput = document.getElementById("quantity");
+        const currentValue = parseInt(quantityInput.value);
+        const minValue = parseInt(quantityInput.min);
+        if (currentValue > minValue) {
+            quantityInput.value = currentValue - 1;
+        }
+    }
+
+    function toggleDescription() {
+        const descriptionText = document.getElementById("descriptionText");
+        const readMoreBtn = document.getElementById("readMoreBtn");
+
+        if (descriptionText.classList.contains("collapsed")) {
+            descriptionText.classList.remove("collapsed");
+            descriptionText.classList.add("expanded");
+            readMoreBtn.innerHTML = '<i class="fas fa-chevron-up"></i><span>Thu gọn</span>';
+        } else {
+            descriptionText.classList.remove("expanded");
+            descriptionText.classList.add("collapsed");
+            readMoreBtn.innerHTML = '<i class="fas fa-chevron-down"></i><span>Xem thêm</span>';
+        }
+    }
+
+    function addToCart(bookId) {
+        const quantity = parseInt(document.getElementById("quantity").value);
+
+        $.ajax({
+            url: '@Url.Action("AddToCart", "Cart")',
+            type: 'POST',
+            data: {
+                bookId: bookId,
+                quantity: quantity
+            },
+            success: function(response) {
+                if (response.success) {
+                    toastr.success('Đã thêm sản phẩm vào giỏ hàng!');
+                    updateCartCount();
+                } else {
+                    toastr.error('Có lỗi xảy ra. Vui lòng thử lại!');
+                }
+            },
+            error: function () {
+                toastr.error('Có lỗi xảy ra. Vui lòng thử lại!');
+            }
+        });
+    }
+
+    function updateCartCount() {
+        $.ajax({
+            url: '@Url.Action("GetCartCount", "Cart")',
+            type: 'GET',
+            success: function(count) {
+                $('.cart-count').text(count);
+            }
+        });
+    }
+</script>

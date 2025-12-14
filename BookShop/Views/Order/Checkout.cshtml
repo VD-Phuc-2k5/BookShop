@@ -1,0 +1,136 @@
+﻿@model BookShop.Models.Order
+
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    var cartItems = ViewBag.CartItems as List<BookShop.Models.CartItem>;
+}
+
+<div class="container py-4" style="margin-top: 100px;">
+    <h2 class="mb-4">Thanh toán đơn hàng</h2>
+
+    @using (Html.BeginForm("Checkout", "Order", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row">
+            <div class="col-md-7">
+                <div class="card mb-4">
+                    <div class="card-header" style="background: var(--green-color);">
+                        <h5 class="mb-0 text-white">Thông tin giao hàng</h5>
+                    </div>
+                    <div class="card-body">
+                        <input type="hidden" name="UserId" value="@Model.UserId" />
+                        <input type="hidden" name="TotalAmount" value="@Model.TotalAmount" />
+                        <div class="form-group mb-2">
+                            @Html.LabelFor(m => m.CustomerName, new { @class = "form-label fw-bold mb-1" })
+                            @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control", placeholder = "Họ và tên", required = "required" })
+                            @Html.ValidationMessageFor(m => m.CustomerName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-2">
+                                @Html.LabelFor(m => m.CustomerEmail, new { @class = "form-label fw-bold mb-1" })
+                                @Html.TextBoxFor(m => m.CustomerEmail, new { @class = "form-control", placeholder = "email@example.com", type = "email", required = "required" })
+                                @Html.ValidationMessageFor(m => m.CustomerEmail, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group col-md-6 mb-2">
+                                @Html.LabelFor(m => m.CustomerPhone, new { @class = "form-label fw-bold mb-1" })
+                                @Html.TextBoxFor(m => m.CustomerPhone, new { @class = "form-control", placeholder = "0123456789", required = "required" })
+                                @Html.ValidationMessageFor(m => m.CustomerPhone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-2">
+                            @Html.LabelFor(m => m.ShippingAddress, new { @class = "form-label fw-bold mb-1" })
+                            @Html.TextAreaFor(m => m.ShippingAddress, new { @class = "form-control", rows = "3", placeholder = "Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố", required = "required" })
+                            @Html.ValidationMessageFor(m => m.ShippingAddress, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-2">
+                            @Html.LabelFor(m => m.Note, new { @class = "form-label fw-bold mb-1" })
+                            @Html.TextAreaFor(m => m.Note, new { @class = "form-control", rows = "2", placeholder = "Ghi chú thêm (tuỳ chọn)" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Phương thức thanh toán</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod" checked>
+                            <label class="form-check-label" for="cod">
+                                <strong>Thanh toán khi nhận hàng (COD)</strong>
+                                <p class="text-muted mb-0 small">Thanh toán bằng tiền mặt khi nhận hàng</p>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card mb-4">
+                    <div class="card-header" style="background: var(--green-color);">
+                        <h5 class="mb-0 text-white">Đơn hàng của bạn</h5>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var item in cartItems)
+                        {
+                            <div class="d-flex mb-3">
+                                <img src="@Url.Content(@item.Book.CoverImageUrl)" alt="@item.Book.Name" style="width: 100px; object-fit: contain;" class="mr-3">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-2">@item.Book.Name</h6>
+                                    <p class="mb-0 text-muted small">Số lượng: @item.Quantity</p>
+                                    <p class="mb-0"><strong>@item.TotalPrice.ToString("N0") đ</strong></p>
+                                </div>
+                            </div>
+                        }
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tạm tính:</span>
+                            <span>@ViewBag.TotalAmount.ToString("N0") đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <span>Miễn phí</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Tổng cộng:</strong>
+                            <strong class="text-danger">@ViewBag.TotalAmount.ToString("N0") đ</strong>
+                        </div>
+
+                        <button type="submit" class="btn btn-block text-white" style="background: var(--green-color);">
+                            <i class="fa fa-check"></i> Đặt hàng
+                        </button>
+                        <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-secondary btn-block">
+                            <i class="fa fa-arrow-left"></i> Quay lại giỏ hàng
+                        </a>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <small>
+                        <i class="fa fa-info-circle"></i>
+                        Bằng việc đặt hàng, bạn đồng ý với các điều khoản và điều kiện của chúng tôi.
+                    </small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('form').on('submit', function (e) {
+            if (!this.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            $(this).addClass('was-validated');
+        });
+    });
+</script>

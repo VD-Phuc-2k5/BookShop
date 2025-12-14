@@ -1,0 +1,257 @@
+﻿@model BookShop.Models.Order
+@{
+    ViewBag.Title = "Chỉnh sửa đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .edit-container {
+        margin-top: 20px;
+        margin-bottom: 50px;
+    }
+
+    .edit-card {
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        background: #fff;
+        margin-bottom: 20px;
+    }
+
+    .edit-card .card-header {
+        background: rgba(92,215,153,.12);
+        color: #065f46;
+        font-weight: 600;
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(92,215,153,.3);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 .15rem rgba(92,215,153,.3);
+    }
+
+    .required-field::after {
+        content: " *";
+        color: #ef4444;
+    }
+
+    .badge-status {
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid;
+        display: inline-block;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .status-pending {
+        background-color: #f1f3f5;
+        color: #495057;
+        border-color: #dee2e6;
+    }
+
+    .status-shipped {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .status-delivered {
+        background-color: rgba(16,185,129,.15);
+        color: #065f46;
+        border-color: rgba(16,185,129,.4);
+    }
+
+    .status-cancelled {
+        background-color: rgba(239,68,68,.15);
+        color: #991b1b;
+        border-color: rgba(239,68,68,.4);
+    }
+
+    .order-info {
+        padding: 16px;
+        background: #f9fafb;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+    }
+
+        .order-info div {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+            .order-info div:last-child {
+                border-bottom: none;
+            }
+
+    .action-buttons {
+        margin-top: 35px;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+        .action-buttons .btn {
+            min-width: 190px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+
+    .btn-primary {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+        .btn-primary:hover {
+            background: #4fcf8c;
+            border-color: #4fcf8c;
+        }
+
+    .text-danger {
+        font-size: 13px;
+        margin-top: 5px;
+        display: block;
+    }
+</style>
+
+<div class="container edit-container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-success">
+            <i class="fa fa-edit"></i> Chỉnh sửa đơn hàng
+        </h3>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg">
+            ← Quay lại
+        </a>
+    </div>
+
+    @* Thông báo *@
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="fa fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fa fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+    @using (Html.BeginForm())
+    {
+        @Html.HiddenFor(m => m.Id)
+        @Html.HiddenFor(m => m.TotalAmount)
+        @Html.HiddenFor(m => m.CreatedAt)
+        @Html.HiddenFor(m => m.UserId)
+
+        <div class="row">
+            <!-- FORM -->
+            <div class="col-lg-8">
+
+                <div class="card edit-card">
+                    <div class="card-header">Thông tin khách hàng</div>
+                    <div class="card-body">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label required-field">Họ tên</label>
+                                @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.CustomerName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label required-field">Số điện thoại</label>
+                                @Html.TextBoxFor(m => m.CustomerPhone, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.CustomerPhone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required-field">Email</label>
+                            @Html.TextBoxFor(m => m.CustomerEmail, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.CustomerEmail, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label required-field">Địa chỉ giao hàng</label>
+                            @Html.TextAreaFor(m => m.ShippingAddress, new { @class = "form-control", rows = 3 })
+                            @Html.ValidationMessageFor(m => m.ShippingAddress, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div>
+                            <label class="form-label">Ghi chú</label>
+                            @Html.TextAreaFor(m => m.Note, new { @class = "form-control", rows = 2 })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card edit-card">
+                    <div class="card-header">Trạng thái đơn hàng</div>
+                    <div class="card-body">
+                        <label class="form-label required-field">Trạng thái</label>
+                        @Html.DropDownListFor(m => m.Status, ViewBag.StatusList as SelectList, new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.Status, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="col-lg-4">
+                <div class="card edit-card sticky-top" style="top:100px">
+                    <div class="card-header">Thông tin đơn</div>
+                    <div class="card-body">
+                        <div class="order-info">
+                            <div><span>Mã đơn</span><strong>#@Model.Id</strong></div>
+                            <div><span>Ngày đặt</span><strong>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</strong></div>
+                            <div><span>Tổng tiền</span><strong>@Model.TotalAmount.ToString("N0") ₫</strong></div>
+                            <div>
+                                <span>Trạng thái</span>
+                                <span class="badge-status
+                                    @(Model.Status=="Pending" ? "status-pending" :
+                                      Model.Status=="Shipped" ? "status-shipped" :
+                                      Model.Status=="Delivered" ? "status-delivered" :
+                                      "status-cancelled")">
+                                    @Model.Status
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="action-buttons">
+            <button type="button" onclick="this.form.submit()" class="btn btn-primary btn-lg">
+                <i class="fa fa-save"></i> Lưu thay đổi
+            </button>
+
+            <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-outline-success btn-lg">
+                <i class="fa fa-eye"></i> Xem chi tiết
+            </a>
+
+            <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg">
+                Hủy
+            </a>
+        </div>
+    }
+</div>

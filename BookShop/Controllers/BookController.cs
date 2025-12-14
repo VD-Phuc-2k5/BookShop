@@ -19,6 +19,7 @@ using BookShop.Models.ViewModels;
 namespace BookShop.Controllers
 {
     [RoutePrefix("Admin/Book")]
+    [Authorize(Roles = "Admin")]
     public class BookController : Controller
     {
         private readonly BookShopDbContext db = new BookShopDbContext();
@@ -303,7 +304,10 @@ namespace BookShop.Controllers
                 return View(oldBook);
             }
 
-            RemoveCoverImage(oldBook.CoverImageUrl);
+            if (newBook.CoverImageUrl != oldBook.CoverImageUrl)
+            {
+                RemoveCoverImage(oldBook.CoverImageUrl);
+            }
 
             oldBook.Name = newBook.Name;
             oldBook.Price = newBook.Price;
@@ -384,6 +388,138 @@ namespace BookShop.Controllers
                 return RedirectToAction("Index");
             }
             return View(book);
+        }
+
+        [Route("StockManagement")]
+        public ActionResult StockManagement(
+            string searchTerm = "",
+            int genreId = 0,
+            string stockFilter = "all",
+            int page = 1,
+            int pageSize = 10
+        )
+        {
+            var query = db.books.Where(r => r.IsDeleted == false);
+
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                searchTerm = searchTerm.Trim().ToLower();
+                query = query.Where(b => b.Name.ToLower().Contains(searchTerm));
+            }
+
+            if (genreId > 0)
+            {
+                query = query.Where(b => b.GenreId == genreId);
+            }
+
+            switch (stockFilter)
+            {
+                case "out_of_stock":
+                    query = query.Where(b => b.Stock == 0);
+                    break;
+                case "low_stock":
+                    query = query.Where(b => b.Stock > 0 && b.Stock <= 5);
+                    break;
+                case "in_stock":
+                    query = query.Where(b => b.Stock > 5);
+                    break;
+                default: // all
+                    break;
+            }
+
+            query = query.OrderBy(b => b.Name);
+
+            int totalItems = query.Count();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+            page = Math.Max(1, Math.Min(page, totalPages == 0 ? 1 : totalPages));
+
+            var books = query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            var viewModel = new BookIndex
+            {
+                Books = books,
+                CurrentPage = page,
+                TotalPages = totalPages,
+                PageSize = pageSize,
+                TotalItems = totalItems,
+                SearchTerm = searchTerm
+            };
+
+            ViewBag.SearchTerm = searchTerm;
+            ViewBag.GenreId = genreId;
+            ViewBag.StockFilter = stockFilter;
+            ViewBag.PageSize = pageSize;
+            ViewBag.Genres = db.genres.ToList();
+
+            return View(viewModel);
+        }
+
+        [Route("UpdateStock/{id:int}")]
+        public ActionResult UpdateStock(int id = -1)
+        {
+            Book book = db.books.Find(id);
+            if (book == null || book.IsDeleted)
+            {
+                TempData["ErrorMessage"] = "Không tìm thấy sách!";
+                return RedirectToAction("StockManagement");
+            }
+
+            return View(book);
+        }
+
+        [HttpPost]
+        [Route("UpdateStock/{id:int}")]
+        [ValidateAntiForgeryToken]
+        public ActionResult UpdateStock(int id, int newStock, string action = "set")
+        {
+            Book book = db.books.Find(id);
+            if (book == null || book.IsDeleted)
+            {
+                TempData["ErrorMessage"] = "Không tìm thấy sách!";
+                return RedirectToAction("StockManagement");
+            }
+
+            if (newStock < 0)
+            {
+                TempData["ErrorMessage"] = "Số lượng không hợp lệ!";
+                return View(book);
+            }
+
+            switch (action)
+            {
+                case "add":
+                    book.Stock += newStock;
+                    break;
+                case "subtract":
+                    if (book.Stock >= newStock)
+                    {
+                        book.Stock -= newStock;
+                    }
+                    else
+                    {
+                        TempData["ErrorMessage"] = "Số lượng trừ vượt quá tồn kho hiện tại!";
+                        return View(book);
+                    }
+                    break;
+                default:
+                    TempData["ErrorMessage"] = "Hành động không hợp lệ!";
+                    return View(book);
+            }
+
+            try
+            {
+                db.SaveChanges();
+                TempData["SuccessMessage"] = "Cập nhật tồn kho thành công!";
+                return RedirectToAction("StockManagement");
+            }
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = "Có lỗi xảy ra: " + ex.Message;
+                return View(book);
+            }
         }
     }
 }
