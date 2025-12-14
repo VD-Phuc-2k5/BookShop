@@ -5,7 +5,9 @@
 }
 
 <style>
-    .swiper-slide { height: auto; }
+    .swiper-slide {
+        height: auto;
+    }
 
     .card {
         background: #fff;
@@ -28,7 +30,9 @@
         flex: 1;
     }
 
-    .book-actions { margin-top: auto; }
+    .book-actions {
+        margin-top: auto;
+    }
 
     .line-2 {
         display: -webkit-box;
@@ -67,20 +71,46 @@
     }
 
     @@media (max-width: 768px) {
-        .banner-container { height: 400px; margin-top: 70px; }
-        .swiper-slide { width: 250px; }
-        .card-img-top { height: 200px; }
+        .banner-container {
+            height: 400px;
+            margin-top: 70px;
+        }
+
+        .swiper-slide {
+            width: 250px;
+        }
+
+        .card-img-top {
+            height: 200px;
+        }
     }
 
     @@media (max-width: 576px) {
-        .banner-container { height: 300px; }
-        .swiper-slide { width: 200px; }
-        .card-img-top { height: 180px; }
-        .home__banner__overlay__title div { flex-direction: column; }
-        .home__banner__overlay__title a { width: 200px; text-align: center; }
+        .banner-container {
+            height: 300px;
+        }
+
+        .swiper-slide {
+            width: 200px;
+        }
+
+        .card-img-top {
+            height: 180px;
+        }
+
+        .home__banner__overlay__title div {
+            flex-direction: column;
+        }
+
+        .home__banner__overlay__title a {
+            width: 200px;
+            text-align: center;
+        }
     }
 
-    .swiper-wrapper { align-items: stretch; }
+    .swiper-wrapper {
+        align-items: stretch;
+    }
 
     .card-title {
         font-size: 1rem;
@@ -88,10 +118,19 @@
         margin-bottom: 8px;
     }
 
-    .fw-bold.text-success { font-size: 1.1rem; margin-bottom: 15px; }
+    .fw-bold.text-success {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
 
-    .page-link { color: var(--green-color); }
-    .page-item.active .page-link { background: var(--green-color); border: none; }
+    .page-link {
+        color: var(--green-color);
+    }
+
+    .page-item.active .page-link {
+        background: var(--green-color);
+        border: none;
+    }
 
     .page-loading {
         position: fixed;
@@ -113,7 +152,9 @@
     }
 
     @@keyframes spin {
-        to { transform: rotate(360deg); }
+        to {
+            transform: rotate(360deg);
+        }
     }
 
     .loading-box {
@@ -144,7 +185,14 @@
                 <h1>Paperbacks in Saigon</h1>
                 <div>
                     <a class="text-white text-uppercase" href="#">About us</a>
-                    <a class="text-white text-uppercase" href="@Url.Action("Register", "Account")">Register</a>
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <a class="text-white text-uppercase" href="@Url.Action("Register", "Account")">Register</a>
+                    }
+                    else
+                    {
+                        <a class="text-white text-uppercase" href="@Url.Action("Index", "Cart")">Cart</a>
+                    }
                 </div>
             </div>
         </div>
@@ -170,7 +218,10 @@
                                 <p class="fw-bold text-success">@book.Price.ToString("N0") ₫</p>
                                 <div class="book-actions d-grid gap-2">
                                     <a href="@Url.Action("Detail", "Home", new { id = book.Id })" class="btn btn-outline-success btn-sm">Xem chi tiết</a>
-                                    <a href="/Cart/Add/@book.Id" class="btn btn-sm text-white" style="background:var(--green-color)">Thêm vào giỏ</a>
+                                    @if (User.IsInRole("Customer"))
+                                    {
+                                        <button onclick="addToCart(@book.Id)" class="btn btn-sm text-white add-to-cart-btn" style="background:var(--green-color)">Thêm vào giỏ</button>
+                                    }
                                 </div>
                             </div>
                         </div>
@@ -227,7 +278,10 @@
                             <p class="fw-bold text-success">@book.Price.ToString("N0") ₫</p>
                             <div class="d-grid gap-2">
                                 <a href="@Url.Action("Detail", "Home", new { id = book.Id })" class="btn btn-outline-success btn-sm">Xem chi tiết</a>
-                                <a href="/Cart/Add/@book.Id" class="btn btn-sm text-white" style="background:var(--green-color)">Thêm vào giỏ</a>
+                                @if (User.IsInRole("Customer"))
+                                {
+                                    <button onclick="addToCart(@book.Id)" class="btn btn-sm text-white add-to-cart-btn" style="background:var(--green-color)">Thêm vào giỏ</button>
+                                }
                             </div>
                         </div>
                     </div>
@@ -354,4 +408,38 @@
             sessionStorage.removeItem(SCROLL_KEY);
         }
     });
+
+    function addToCart(bookId) {
+        const quantity = 1;
+
+        $.ajax({
+            url: '@Url.Action("AddToCart", "Cart")',
+            type: 'POST',
+            data: {
+                bookId: bookId,
+                quantity: quantity
+            },
+            success: function(response) {
+                if (response.success) {
+                    toastr.success('Đã thêm sản phẩm vào giỏ hàng!');
+                    updateCartCount();
+                } else {
+                    toastr.error('Hết hàng');
+                }
+            },
+            error: function () {
+                toastr.error('Hết hàng!');
+            }
+        });
+    }
+
+    function updateCartCount() {
+        $.ajax({
+            url: '@Url.Action("GetCartCount", "Cart")',
+            type: 'GET',
+            success: function(count) {
+                $('.cart-count').text(count);
+            }
+        });
+    }
 </script>

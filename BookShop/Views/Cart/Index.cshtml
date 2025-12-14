@@ -1,0 +1,277 @@
+﻿@model List<BookShop.Models.CartItem>
+@{
+    ViewBag.Title = "thông tin giỏ hàng";
+}
+
+<div class="container py-4" style="margin-top: 100px;">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" id="auto-alert">
+            TempData["ErrorMessage"]
+        </div>
+        <script>
+            setTimeout(() => {
+                const alert = document.getElementById("auto-alert");
+                if (alert) {
+                    alert.classList.remove("show");
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 1000);
+        </script>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <h4>Giỏ hàng trống!</h4>
+            <p>Hãy thêm sản phẩm vào giỏ hàng để tiếp tục mua sắm.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Sản phẩm</th>
+                                    <th class="text-center">Đơn giá</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-center">Thành tiền</th>
+                                    <th class="text-center"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-items">
+                                @foreach (var item in Model)
+                                {
+                                    <tr data-id="@item.Id">
+                                        <td align="center" valign="middle">
+                                            <div class="d-flex align-items-center">
+                                                <img src="@Url.Content(item.Book.CoverImageUrl)" alt="@item.Book.Name" style="width: 100px; object-fit: contain;" class="mr-3">
+                                                <div>
+                                                    <h6 class="mb-0">@item.Book.Name</h6>
+                                                    @if (item.Book.Stock <= 5)
+                                                    {
+                                                        <small class="text-warning">
+                                                            <i class="fa fa-exclamation-triangle"></i>
+                                                            Chỉ còn @item.Book.Stock sản phẩm
+                                                        </small>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td align="center" valign="middle">@item.Book.Price.ToString("N0") đ</td>
+                                        <td align="center" valign="middle">
+                                            <div class="input-group" style="width: 120px;">
+                                                <button class="btn btn-sm btn-outline-secondary btn-minus" type="button">-</button>
+                                                <input type="number" class="form-control form-control-sm text-center quantity-input"
+                                                       value="@item.Quantity" min="1" max="@item.Book.Stock" data-id="@item.Id" data-stock="@item.Book.Stock">
+                                                <button class="btn btn-sm btn-outline-secondary btn-plus" type="button">+</button>
+                                            </div>
+                                        </td>
+                                        <td align="center" valign="middle" class="item-total">@item.TotalPrice.ToString("N0") đ</td>
+                                        <td align="center" valign="middle">
+                                            <button class="btn btn-sm btn-danger btn-remove" data-id="@item.Id">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Tiếp tục mua sắm
+                    </a>
+                    <button class="btn btn-warning" id="btn-clear-cart">
+                        <i class="fa fa-trash"></i> Xóa giỏ hàng
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Tổng đơn hàng</h5>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">@ViewBag.TotalAmount.ToString("N0") đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <span>Miễn phí</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Tổng cộng:</strong>
+                            <strong id="total-amount" class="text-danger">@ViewBag.TotalAmount.ToString("N0") đ</strong>
+                        </div>
+                        <a href="@Url.Action("Checkout", "Order")" class="btn btn-success btn-block">
+                            <i class="fa fa-shopping-cart"></i> Tiến hành thanh toán
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    $(document).ready(function () {
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-bottom-right",
+            "timeOut": "2500"
+        };
+
+        // ================= TĂNG SỐ LƯỢNG =================
+        $(document).on('click', '.btn-plus', function () {
+            console.log("hi");
+            var input = $(this).siblings('.quantity-input');
+            var currentVal = parseInt(input.val());
+            var maxStock = parseInt(input.data('stock'));
+
+            if (currentVal >= maxStock) {
+                toastr.warning('Đã đạt số lượng tồn kho tối đa!', 'Cảnh báo');
+                return;
+            }
+
+            input.val(currentVal + 1);
+            updateQuantity(input);
+        });
+
+        // ================= GIẢM SỐ LƯỢNG =================
+        $(document).on('click', '.btn-minus', function () {
+            var input = $(this).siblings('.quantity-input');
+            var currentVal = parseInt(input.val());
+
+            if (currentVal <= 1) {
+                toastr.info('Số lượng tối thiểu là 1');
+                return;
+            }
+
+            input.val(currentVal - 1);
+            updateQuantity(input);
+        });
+
+        // ================= NHẬP TRỰC TIẾP =================
+        $(document).on('change', '.quantity-input', function () {
+            var val = parseInt($(this).val());
+
+            if (isNaN(val) || val < 1) {
+                $(this).val(1);
+                toastr.warning('Số lượng không hợp lệ, đã đặt lại = 1');
+            }
+
+            updateQuantity($(this));
+        });
+
+        // ================= UPDATE QUANTITY =================
+        function updateQuantity(input) {
+            var cartItemId = input.data('id');
+            var quantity = parseInt(input.val());
+
+            $.ajax({
+                url: '@Url.Action("UpdateQuantity", "Cart")',
+                type: 'POST',
+                data: { cartItemId: cartItemId, quantity: quantity },
+                success: function (response) {
+                    if (response.success) {
+                        var row = input.closest('tr');
+                        row.find('.item-total')
+                            .text(response.itemTotal.toLocaleString('vi-VN') + ' đ');
+
+                        $('#subtotal, #total-amount')
+                            .text(response.totalAmount.toLocaleString('vi-VN') + ' đ');
+
+                        toastr.success('Cập nhật số lượng thành công');
+                    } else {
+                        toastr.error(response.message, 'Lỗi');
+                    }
+                },
+                error: function () {
+                    toastr.error('Không thể cập nhật giỏ hàng', 'Lỗi hệ thống');
+                }
+            });
+        }
+
+        // ================= XÓA 1 SẢN PHẨM =================
+        $(document).on('click', '.btn-remove', function () {
+            var cartItemId = $(this).data('id');
+            var row = $(this).closest('tr');
+
+            $.ajax({
+                url: '@Url.Action("RemoveFromCart", "Cart")',
+                type: 'POST',
+                data: { cartItemId: cartItemId },
+                success: function (response) {
+                    if (response.success) {
+                        row.fadeOut(300, function () {
+                            $(this).remove();
+
+                            toastr.success('Đã xóa sản phẩm khỏi giỏ hàng');
+
+                            if ($('#cart-items tr').length === 0) {
+                                setTimeout(() => location.reload(), 800);
+                            } else {
+                                $('#subtotal, #total-amount')
+                                    .text(response.totalAmount.toLocaleString('vi-VN') + ' đ');
+
+                                $('.cart-count').text(response.cartCount);
+                            }
+                        });
+                    } else {
+                        toastr.error(response.message, 'Lỗi');
+                    }
+                },
+                error: function () {
+                    toastr.error('Không thể xóa sản phẩm', 'Lỗi hệ thống');
+                }
+            });
+        });
+
+        // ================= XÓA TOÀN BỘ GIỎ =================
+        $('#btn-clear-cart').click(function () {
+            $.ajax({
+                url: '@Url.Action("ClearCart", "Cart")',
+                type: 'POST',
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success('Đã xóa toàn bộ giỏ hàng');
+                        setTimeout(() => location.reload(), 800);
+                    } else {
+                        toastr.error(response.message, 'Lỗi');
+                    }
+                },
+                error: function () {
+                    toastr.error('Không thể xóa giỏ hàng', 'Lỗi hệ thống');
+                }
+            });
+        });
+    });
+</script>
+
+
+<style>
+    .quantity-input {
+        width: 60px;
+        -moz-appearance: textfield;
+    }
+
+    .quantity-input::-webkit-outer-spin-button,
+    .quantity-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+

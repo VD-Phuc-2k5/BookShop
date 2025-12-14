@@ -1,0 +1,230 @@
+﻿@model BookShop.Models.Order
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var orderDetails = ViewBag.OrderDetails as List<BookShop.Models.OrderDetail>;
+}
+
+<style>
+    .details-container {
+        margin-bottom: 50px;
+    }
+
+    .info-card {
+        border-radius: 14px;
+        border: 1px solid #e5e7eb;
+        margin-bottom: 20px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .info-card .card-header {
+        padding: 16px 20px;
+        font-weight: 600;
+        color: var(--primary-color);
+        border-bottom: 1px solid rgba(79,70,229,.15);
+    }
+
+    .info-table td {
+        padding: 12px 20px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .info-table td:first-child {
+        font-weight: 600;
+        color: #6b7280;
+        width: 180px;
+    }
+
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        display: inline-block;
+    }
+
+    .status-pending {
+        background-color: #f1f3f5;
+        color: #495057;
+        border-color: #dee2e6;
+    }
+
+    .status-shipped {
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    .status-delivered {
+        background-color: rgba(16,185,129,.15);
+        color: #065f46;
+        border-color: rgba(16,185,129,.4);
+    }
+
+    .status-cancelled {
+        background-color: rgba(239,68,68,.15);
+        color: #991b1b;
+        border-color: rgba(239,68,68,.4);
+    }
+
+    /* Product table */
+    .product-table thead {
+        background: rgba(79,70,229,.08);
+        color: var(--primary-color);
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 14px;
+        vertical-align: middle;
+    }
+
+    .product-img {
+        width: 60px;
+        height: 80px;
+        object-fit: contain;
+        background: #f9fafb;
+        border-radius: 8px;
+        padding: 6px;
+        border: 1px solid #eee;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .action-buttons .btn {
+        min-width: 140px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container details-container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: var(--primary-color);">
+            <i class="fa fa-file-text"></i> Chi tiết đơn hàng
+        </h2>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+            <i class="fa fa-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="row">
+        <!-- Thông tin đơn hàng -->
+        <div class="col-md-6">
+            <div class="card info-card">
+                <div class="card-header">
+                    <i class="fa fa-info-circle"></i> Thông tin đơn hàng
+                </div>
+                <div class="card-body p-0">
+                    <table class="table info-table mb-0">
+                        <tr>
+                            <td>Mã đơn hàng</td>
+                            <td><strong>#@Model.Id</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Ngày đặt</td>
+                            <td>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                        <tr>
+                            <td>Trạng thái</td>
+                            <td>
+                                <span class="badge-status
+                                    @(Model.Status=="Pending" ? "status-pending" :
+                                      Model.Status=="Shipped" ? "status-shipped" :
+                                      Model.Status=="Delivered" ? "status-delivered" :
+                                      "status-cancelled")">
+                                    @Model.Status
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tổng tiền</td>
+                            <td class="fw-bold" style="color: var(--primary-color);">
+                                @Model.TotalAmount.ToString("N0") ₫
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thông tin khách hàng -->
+        <div class="col-md-6">
+            <div class="card info-card">
+                <div class="card-header">
+                    <i class="fa fa-user"></i> Thông tin khách hàng
+                </div>
+                <div class="card-body p-0">
+                    <table class="table info-table mb-0">
+                        <tr>
+                            <td>Họ tên</td>
+                            <td><strong>@Model.CustomerName</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td>@Model.CustomerEmail</td>
+                        </tr>
+                        <tr>
+                            <td>SĐT</td>
+                            <td>@Model.CustomerPhone</td>
+                        </tr>
+                        <tr>
+                            <td>Địa chỉ</td>
+                            <td>@Model.ShippingAddress</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chi tiết sản phẩm -->
+    <div class="card info-card">
+        <div class="card-header">
+            <i class="fa fa-shopping-cart"></i> Sản phẩm
+        </div>
+        <div class="table-responsive">
+            <table class="table product-table mb-0">
+                <thead>
+                    <tr>
+                        <th width="80">Ảnh</th>
+                        <th>Tên</th>
+                        <th width="120">Đơn giá</th>
+                        <th width="100" class="text-center">SL</th>
+                        <th width="140" class="text-end">Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var d in orderDetails)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <img src="@Url.Content(d.Book.CoverImageUrl)" class="product-img" />
+                            </td>
+                            <td>@d.Book.Name</td>
+                            <td>@d.UnitPrice.ToString("N0") ₫</td>
+                            <td class="text-center">@d.Quantity</td>
+                            <td class="text-end fw-bold">
+                                @d.TotalPrice.ToString("N0") ₫
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Action -->
+    <div class="action-buttons">
+        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn primary-btn w-100 rounded-2">
+            <i class="fa fa-edit"></i> Chỉnh sửa
+        </a>
+    </div>
+</div>

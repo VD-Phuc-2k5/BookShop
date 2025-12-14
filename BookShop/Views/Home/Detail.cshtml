@@ -79,9 +79,22 @@
             </div>
 
             <!-- Stock Status -->
+
             <div class="stock-status">
-                <span class="stock-indicator"></span>
-                <span class="stock-text">Còn hàng: @stockQuantity.ToString("N0") sản phẩm</span>
+                @if (Model.Stock == 0)
+                {
+                    <span class="stock-indicator bg-danger"></span>
+                    <span class="stock-text text-danger" style="top: 10px; right: 10px;">Hết hàng</span>
+                }
+                else if (Model.Stock <= 5)
+                {
+                    <span class="stock-indicator bg-warning"></span>
+                    <span class="stock-text text-warning" style="top: 10px; right: 10px;">Sắp hết: @Model.Stock sản phẩm</span>
+                }
+                else
+                {
+                    <span class="stock-text" style="top: 10px; right: 10px;">Còn hàng: @Model.Stock sản phẩm</span>
+                }
             </div>
 
             <!-- Product Info -->
@@ -101,10 +114,13 @@
             </div>
 
             <!-- Add to Cart Button -->
-            <button type="button" class="add-to-cart-btn" onclick="addToCart(@Model.Id)" style="background: var(--green-color);">
-                <i class="fas fa-cart-shopping"></i>
-                <span>Thêm vào giỏ hàng</span>
-            </button>
+            @if (User.IsInRole("Customer"))
+            {
+                <button type="button" class="w-100 py-3 text-center text-white rounded-2" onclick="addToCart(@Model.Id)" style="background: var(--green-color);">
+                    <i class="fas fa-cart-shopping"></i>
+                    <span>Thêm vào giỏ hàng</span>
+                </button>
+            }
         </div>
     </div>
 
@@ -173,7 +189,6 @@
     function addToCart(bookId) {
         const quantity = parseInt(document.getElementById("quantity").value);
 
-        // AJAX call to add to cart
         $.ajax({
             url: '@Url.Action("AddToCart", "Cart")',
             type: 'POST',
@@ -183,14 +198,14 @@
             },
             success: function(response) {
                 if (response.success) {
-                    alert('Đã thêm sản phẩm vào giỏ hàng!');
+                    toastr.success('Đã thêm sản phẩm vào giỏ hàng!');
                     updateCartCount();
                 } else {
-                    alert('Có lỗi xảy ra. Vui lòng thử lại!');
+                    toastr.error('Có lỗi xảy ra. Vui lòng thử lại!');
                 }
             },
-            error: function() {
-                alert('Có lỗi xảy ra. Vui lòng thử lại!');
+            error: function () {
+                toastr.error('Có lỗi xảy ra. Vui lòng thử lại!');
             }
         });
     }

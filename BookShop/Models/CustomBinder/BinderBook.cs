@@ -3,7 +3,6 @@ using System.IO;
 using System.Web;
 using System.Web.Mvc;
 using BookShop.Models;
-using BookShop.Models.DTOs;
 
 namespace BookShop.Models.CustomBinder
 {
@@ -17,38 +16,45 @@ namespace BookShop.Models.CustomBinder
 
             string name = request.Form["Name"];
             string description = request.Form["Description"];
+
             double price = 0;
             int genreId = 0;
-            int.TryParse(request.Form["GenreId"], out genreId);
+            int stock = 0;
+
             double.TryParse(request.Form["Price"], out price);
+            int.TryParse(request.Form["GenreId"], out genreId);
+            int.TryParse(request.Form["Stock"], out stock);
+
             string coverImageUrl;
             HttpPostedFileBase imageFile = request.Files["ImageFile"];
 
-
             if (imageFile != null && imageFile.ContentLength > 0)
             {
-                if(imageFile.ContentLength > 2097152)
+                if (imageFile.ContentLength > 2097152)
                 {
-                    coverImageUrl = null;        
+                    coverImageUrl = null;
                 }
                 else
                 {
                     string fileName = Path.GetFileNameWithoutExtension(imageFile.FileName);
                     string extension = Path.GetExtension(imageFile.FileName);
                     fileName = $"{fileName}_{DateTime.Now:ddMMyyyyHHmmssfff}{extension}";
-                    string relativePath = $"~/Images/CoverImages/{fileName}";
+
                     string serverFolder = controllerContext.HttpContext.Server.MapPath("~/Images/CoverImages/");
                     string physicalPath = Path.Combine(serverFolder, fileName);
                     imageFile.SaveAs(physicalPath);
-                    coverImageUrl = relativePath;
+
+                    coverImageUrl = $"~/Images/CoverImages/{fileName}";
                 }
             }
             else
             {
-                int id = Convert.ToInt32(request.Form["Id"]);
-                Book book = db.books.Find(id);
-                if (book != null) {
-                    coverImageUrl = book.CoverImageUrl;
+                string idStr = request.Form["Id"];
+                if (!string.IsNullOrEmpty(idStr))
+                {
+                    int id = Convert.ToInt32(idStr);
+                    Book book = db.books.Find(id);
+                    coverImageUrl = book != null ? book.CoverImageUrl : "~/Images/no-image.jpg";
                 }
                 else
                 {
@@ -56,14 +62,12 @@ namespace BookShop.Models.CustomBinder
                 }
             }
 
-            int day, month, year;
-            int.TryParse(request.Form["Day"], out day);
-            int.TryParse(request.Form["Month"], out month);
-            int.TryParse(request.Form["Year"], out year);
-
             DateTime? publicationDate = null;
+            int day, month, year;
 
-            if (day > 0 && month > 0 && year > 0)
+            if (int.TryParse(request.Form["Day"], out day) &&
+                int.TryParse(request.Form["Month"], out month) &&
+                int.TryParse(request.Form["Year"], out year))
             {
                 try
                 {
@@ -75,16 +79,26 @@ namespace BookShop.Models.CustomBinder
                 }
             }
 
-            return new Book()
+            var bookModel = new Book
             {
                 Name = name,
-                Price = price,
                 Description = description,
+                Price = price,
+                GenreId = genreId,
+                Stock = stock,
                 CoverImageUrl = coverImageUrl,
                 PublicationDate = publicationDate,
-                GenreId = genreId,
                 CreatedAt = DateTime.Now,
+                IsDeleted = false
             };
+
+            string bookIdStr = request.Form["Id"];
+            if (!string.IsNullOrEmpty(bookIdStr))
+            {
+                bookModel.Id = Convert.ToInt32(bookIdStr);
+            }
+
+            return bookModel;
         }
     }
 }

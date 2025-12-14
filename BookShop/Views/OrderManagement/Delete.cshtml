@@ -1,0 +1,242 @@
+﻿@model BookShop.Models.Order
+@{
+    ViewBag.Title = "Xóa đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var orderDetails = ViewBag.OrderDetails as List<BookShop.Models.OrderDetail>;
+}
+
+<style>
+    :root {
+        --danger-color: #dc3545;
+    }
+
+    .delete-container {
+        margin-top: 90px;
+        margin-bottom: 50px;
+    }
+
+    .delete-card {
+        border-radius: 12px;
+        border: 1px solid #f1caca;
+        background: #fff;
+    }
+
+    .delete-header {
+        background: rgba(220,53,69,.1);
+        border-bottom: 1px solid #f1caca;
+        padding: 24px;
+        text-align: center;
+    }
+
+    .delete-header h4 {
+        color: var(--danger-color);
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .delete-header p {
+        margin: 0;
+        color: #6b7280;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .info-item {
+        background: #f9fafb;
+        border-radius: 10px;
+        padding: 14px;
+        border-left: 4px solid var(--danger-color);
+    }
+
+    .info-item label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .product-item {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .product-item:last-child {
+        border-bottom: none;
+    }
+
+    .product-img {
+        width: 55px;
+        height: 75px;
+        object-fit: contain;
+        background: #f3f4f6;
+        border-radius: 8px;
+        margin-right: 14px;
+        padding: 5px;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 35px;
+    }
+
+    .action-buttons .btn {
+        min-width: 200px;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+    }
+
+    @@media (max-width: 768px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="container delete-container py-4" style="margin-top: 10px;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card delete-card">
+
+                <!-- HEADER -->
+                <div class="delete-header">
+                    <i class="fa fa-trash fa-2x text-danger mb-2"></i>
+                    <h4>Xác nhận xóa đơn hàng</h4>
+                    <p>Hành động này không thể hoàn tác</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- WARNING -->
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            <li>Đơn hàng sẽ bị xóa vĩnh viễn</li>
+                            <li>Toàn bộ chi tiết sản phẩm sẽ bị xóa</li>
+                            @if (Model.Status != "Delivered" && Model.Status != "Cancelled")
+                            {
+                                <li><strong>Số lượng sách sẽ được hoàn lại kho</strong></li>
+                            }
+                        </ul>
+                    </div>
+
+                    <!-- ORDER INFO -->
+                    <h6 class="fw-bold text-danger mb-3">
+                        <i class="fa fa-file-text"></i> Thông tin đơn hàng
+                    </h6>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Mã đơn</label>
+                            <strong>#@Model.Id</strong>
+                        </div>
+                        <div class="info-item">
+                            <label>Ngày đặt</label>
+                            @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                        <div class="info-item">
+                            <label>Khách hàng</label>
+                            @Model.CustomerName
+                        </div>
+                        <div class="info-item">
+                            <label>SĐT</label>
+                            @Model.CustomerPhone
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            @Model.CustomerEmail
+                        </div>
+                        <div class="info-item">
+                            <label>Tổng tiền</label>
+                            <strong class="text-danger">@Model.TotalAmount.ToString("N0") ₫</strong>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCTS -->
+                    <h6 class="fw-bold text-danger mb-3">
+                        <i class="fa fa-shopping-cart"></i> Sản phẩm
+                    </h6>
+
+                    <div class="border rounded">
+                        @foreach (var d in orderDetails)
+                        {
+                            <div class="product-item">
+                                <img src="@Url.Content(d.Book.CoverImageUrl)" class="product-img" />
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold">@d.Book.Name</div>
+                                    <small class="text-muted">
+                                        @d.UnitPrice.ToString("N0") ₫ × @d.Quantity
+                                    </small>
+                                </div>
+                                <strong class="text-danger">
+                                    @d.TotalPrice.ToString("N0") ₫
+                                </strong>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- ACTION -->
+                    <div class="action-buttons">
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                            <i class="fa fa-trash"></i> Xóa đơn hàng
+                        </button>
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                            Quay lại
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CONFIRM -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fa fa-warning"></i> Xác nhận xóa
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p>
+                    Bạn có chắc chắn muốn xóa đơn hàng
+                    <strong class="text-danger">#@Model.Id</strong>?
+                </p>
+                <p class="text-muted mb-0">
+                    Thao tác này <strong>không thể hoàn tác</strong>.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                @using (Html.BeginForm("Delete", "OrderManagement", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.Id)
+
+                    <button type="submit" class="btn btn-danger px-4">
+                        Xác nhận xóa
+                    </button>
+                }
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+                    Hủy
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

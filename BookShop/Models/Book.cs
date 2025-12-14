@@ -51,5 +51,23 @@ namespace BookShop.Models
 
         public virtual ICollection<BookAuthor> BookAuthors { get; set; }
 
+        [Required(ErrorMessage = "Số lượng tồn kho không được để trống")]
+        [Range(0, int.MaxValue, ErrorMessage = "Số lượng tồn kho phải lớn hơn hoặc bằng 0")]
+        [Display(Name = "Số lượng tồn kho")]
+        public int Stock { get; set; } = 0;
+
+        [NotMapped]
+        public bool IsInStock => Stock > 0;
+
+        [NotMapped]
+        public string StockStatus
+        {
+            get
+            {
+                if (Stock == 0) return "Hết hàng";
+                if (Stock <= 5) return "Sắp hết";
+                return "Còn hàng";
+            }
+        }
     }
 }

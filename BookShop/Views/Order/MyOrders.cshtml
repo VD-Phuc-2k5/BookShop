@@ -1,0 +1,234 @@
+﻿@model List<BookShop.Models.Order>
+@{
+    ViewBag.Title = "Đơn hàng của tôi";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+}
+
+<style>
+    .order-box {
+        border: 1px solid #eaeaea;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .order-box + .order-box {
+        margin-top: 20px;
+    }
+
+    .order-header {
+        padding: 14px 18px;
+        border-bottom: 1px solid #f0f0f0;
+        font-weight: 600;
+    }
+
+    .order-body {
+        padding: 18px;
+    }
+
+    .order-footer {
+        padding: 14px 18px;
+        border-top: 1px solid #f0f0f0;
+        background: #fafafa;
+    }
+
+    .status {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-shipped {
+        background: #e7f1ff;
+        color: #084298;
+    }
+
+    .status-done {
+        background: #e6f4ea;
+        color: #137333;
+    }
+
+    .status-cancel {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .order-info p {
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+    }
+
+    .page-link {
+        color: var(--green-color);
+    }
+
+    .page-item.active a {
+        background: var(--green-color);
+        border-color: var(--green-color);
+    }
+</style>
+
+<div class="container py-3" style="margin-top:100px; max-width: 900px;">
+    <h4 class="fw-bold mb-4">
+        Đơn hàng của tôi
+    </h4>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var order in Model)
+        {
+            <div class="order-box">
+                <!-- HEADER -->
+                <div class="order-header d-flex justify-content-between align-items-center">
+                    <span>Mã đơn hàng: <strong>#@order.Id</strong></span>
+
+                    @if (order.Status == "Pending")
+                    {
+                        <span class="status status-pending">Chờ xử lý</span>
+                    }
+                    else if (order.Status == "Shipped")
+                    {
+                        <span class="status status-shipped">Đang giao</span>
+                    }
+                    else if (order.Status == "Delivered")
+                    {
+                        <span class="status status-done">Hoàn thành</span>
+                    }
+                    else if (order.Status == "Cancelled")
+                    {
+                        <span class="status status-cancel">Đã hủy</span>
+                    }
+                </div>
+
+                <!-- BODY -->
+                <div class="order-body">
+                    <div class="order-info">
+                        <p><strong>Ngày đặt:</strong> @order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                        <p><strong>Người nhận:</strong> @order.CustomerName</p>
+                        <p><strong>SĐT:</strong> @order.CustomerPhone</p>
+                        <p><strong>Địa chỉ:</strong> @order.ShippingAddress</p>
+                    </div>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="order-footer d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-muted">Tổng tiền:</span>
+                        <span class="fw-bold text-danger fs-5 ms-2">
+                            @order.TotalAmount.ToString("N0") đ
+                        </span>
+                    </div>
+
+                    <div>
+                        <a href="@Url.Action("OrderDetail","Order", new { id = order.Id })"
+                           class="btn btn-sm btn-outline-secondary">
+                            Xem chi tiết
+                        </a>
+
+                        @if (order.Status == "Pending")
+                        {
+                            <button class="btn btn-sm btn-outline-danger ms-2"
+                                    onclick="openCancelModal(@order.Id)">
+                                Hủy đơn
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <img src="~/Images/empty.jpg" style="max-width:180px">
+            <h5 class="mt-3">Bạn chưa có đơn hàng nào</h5>
+            <p class="text-muted">Hãy mua sắm để bắt đầu</p>
+            <a href="@Url.Action("Index","Home")" class="btn btn-success">
+                Mua sắm ngay
+            </a>
+        </div>
+    }
+</div>
+
+<!-- MODAL HỦY -->
+<div class="modal fade" id="cancelOrderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">Xác nhận hủy đơn</h6>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn muốn hủy đơn hàng này?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Không</button>
+                <button class="btn btn-danger btn-sm" id="confirmCancelBtn">Hủy đơn</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   href="@Url.Action("MyOrders", new { page = ViewBag.CurrentPage - 1 })">
+                    &laquo;
+                </a>
+            </li>
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("MyOrders", new { page = i })">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                <a class="page-link"
+                   href="@Url.Action("MyOrders", new { page = ViewBag.CurrentPage + 1 })">
+                    &raquo;
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    let cancelOrderId = null;
+
+    function openCancelModal(orderId) {
+        cancelOrderId = orderId;
+        $('#cancelOrderModal').modal('show');
+    }
+
+    $('#confirmCancelBtn').click(function () {
+        $.post('@Url.Action("CancelOrder","Order")',
+            { orderId: cancelOrderId },
+            function (res) {
+                if (res.success) {
+                    toastr.success(res.message);
+                    $('#cancelOrderModal').modal('hide');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    toastr.error(res.message);
+                }
+            });
+    });
+</script>

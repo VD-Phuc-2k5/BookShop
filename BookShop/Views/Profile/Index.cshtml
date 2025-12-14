@@ -14,12 +14,6 @@
                 <a href="@Url.Action("ChangePassword", "Profile")" class="list-group-item">
                     <i class="glyphicon glyphicon-lock"></i> Đổi mật khẩu
                 </a>
-                @if (User.IsInRole("Customer"))
-                {
-                    <a href="@Url.Action("Orders", "Profile")" class="list-group-item">
-                        <i class="glyphicon glyphicon-shopping-cart"></i> Đơn hàng của tôi
-                    </a>
-                }
             </div>
         </div>
 

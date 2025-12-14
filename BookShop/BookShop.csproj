@@ -179,9 +179,12 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\AuthorController.cs" />
     <Compile Include="Controllers\BookController.cs" />
+    <Compile Include="Controllers\CartController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\GenreController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\OrderController.cs" />
+    <Compile Include="Controllers\OrderManagementController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -239,16 +242,47 @@
     <Compile Include="Migrations\202512121353168_AddBookAuthorModel.Designer.cs">
       <DependentUpon>202512121353168_AddBookAuthorModel.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202512131744219_AddStockToBook.cs" />
+    <Compile Include="Migrations\202512131744219_AddStockToBook.Designer.cs">
+      <DependentUpon>202512131744219_AddStockToBook.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512131752132_AddCartAndOrder.cs" />
+    <Compile Include="Migrations\202512131752132_AddCartAndOrder.Designer.cs">
+      <DependentUpon>202512131752132_AddCartAndOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512140316067_AddUserIdToCartItem.cs" />
+    <Compile Include="Migrations\202512140316067_AddUserIdToCartItem.Designer.cs">
+      <DependentUpon>202512140316067_AddUserIdToCartItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512140325400_ChangeUserIdToString.cs" />
+    <Compile Include="Migrations\202512140325400_ChangeUserIdToString.Designer.cs">
+      <DependentUpon>202512140325400_ChangeUserIdToString.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512140345592_RemoveSessionIdFromCartItem.cs" />
+    <Compile Include="Migrations\202512140345592_RemoveSessionIdFromCartItem.Designer.cs">
+      <DependentUpon>202512140345592_RemoveSessionIdFromCartItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512140521381_AddUserIdForOrder.cs" />
+    <Compile Include="Migrations\202512140521381_AddUserIdForOrder.Designer.cs">
+      <DependentUpon>202512140521381_AddUserIdForOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202512140536133_RemoveOrderCode.cs" />
+    <Compile Include="Migrations\202512140536133_RemoveOrderCode.Designer.cs">
+      <DependentUpon>202512140536133_RemoveOrderCode.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Author.cs" />
     <Compile Include="Models\BookAuthor.cs" />
     <Compile Include="Models\BookShopDbContext.cs" />
     <Compile Include="Models\Book.cs" />
+    <Compile Include="Models\CartItem.cs" />
     <Compile Include="Models\CustomBinder\BinderBook.cs" />
     <Compile Include="Models\DTOs\AuthorDto.cs" />
     <Compile Include="Models\DTOs\BookDto.cs" />
     <Compile Include="Models\DTOs\GenreDto.cs" />
     <Compile Include="Models\Genre.cs" />
+    <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\OrderDetail.cs" />
     <Compile Include="Models\ViewModels\BookIndex.cs" />
     <Compile Include="Models\ViewModels\ChangeProfileIndex.cs" />
     <Compile Include="Models\ViewModels\HomeIndex.cs" />
@@ -313,6 +347,19 @@
     <Content Include="Views\Error\NotFound.cshtml" />
     <Content Include="Views\Profile\Index.cshtml" />
     <Content Include="Views\Profile\ChangePassword.cshtml" />
+    <Content Include="Views\Cart\Index.cshtml" />
+    <Content Include="Views\Order\Checkout.cshtml" />
+    <Content Include="Views\Order\OrderSuccess.cshtml" />
+    <Content Include="Views\Order\Index.cshtml" />
+    <Content Include="Views\Order\OrderDetail.cshtml" />
+    <Content Include="Views\Book\StockManagement.cshtml" />
+    <Content Include="Views\Book\UpdateStock.cshtml" />
+    <Content Include="Views\Cart\_ViewStart.cshtml" />
+    <Content Include="Views\Order\MyOrders.cshtml" />
+    <Content Include="Views\OrderManagement\Index.cshtml" />
+    <Content Include="Views\OrderManagement\Details.cshtml" />
+    <Content Include="Views\OrderManagement\Edit.cshtml" />
+    <Content Include="Views\OrderManagement\Delete.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -359,6 +406,27 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202512121353168_AddBookAuthorModel.resx">
       <DependentUpon>202512121353168_AddBookAuthorModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512131744219_AddStockToBook.resx">
+      <DependentUpon>202512131744219_AddStockToBook.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512131752132_AddCartAndOrder.resx">
+      <DependentUpon>202512131752132_AddCartAndOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512140316067_AddUserIdToCartItem.resx">
+      <DependentUpon>202512140316067_AddUserIdToCartItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512140325400_ChangeUserIdToString.resx">
+      <DependentUpon>202512140325400_ChangeUserIdToString.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512140345592_RemoveSessionIdFromCartItem.resx">
+      <DependentUpon>202512140345592_RemoveSessionIdFromCartItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512140521381_AddUserIdForOrder.resx">
+      <DependentUpon>202512140521381_AddUserIdForOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202512140536133_RemoveOrderCode.resx">
+      <DependentUpon>202512140536133_RemoveOrderCode.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

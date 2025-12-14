@@ -1,0 +1,95 @@
+﻿@model BookShop.Models.Book
+@{
+    ViewBag.Title = "Cập Nhật Tồn Kho";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header primary-btn text-white">
+                    <h4 class="mb-0">Cập Nhật Tồn Kho</h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+
+                    <!-- Thông tin sách -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-center">
+                            <img src="@Url.Content(Model.CoverImageUrl)"
+                                 alt="@Model.Name"
+                                 class="img-thumbnail"
+                                 style="max-height: 200px;" />
+                        </div>
+                        <div class="col-md-8">
+                            <h5>@Model.Name</h5>
+                            <p><strong>Thể loại:</strong> @Model.Genre.Name</p>
+                            <p><strong>Giá:</strong> @string.Format("{0:N0} VNĐ", Model.Price)</p>
+                            <p>
+                                <strong>Tồn kho hiện tại:</strong>
+                                <span class="badge badge-lg @(Model.Stock == 0 ? "badge-danger" :
+                                                             Model.Stock <= 5 ? "badge-warning" : "badge-success")">
+                                    @Model.Stock
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Trạng thái:</strong>
+                                <span class="badge @(Model.Stock == 0 ? "badge-danger" :
+                                                   Model.Stock <= 5 ? "badge-warning" : "badge-success")">
+                                    @Model.StockStatus
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Form cập nhật -->
+                    <form method="post" action="@Url.Action("UpdateStock", "Book", new { id = Model.Id })">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label><strong>Chọn loại cập nhật:</strong></label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="action" checked
+                                       id="actionAdd" value="add" />
+                                <label class="form-check-label" for="actionAdd">
+                                    Nhập thêm hàng
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="action"
+                                       id="actionSubtract" value="subtract" />
+                                <label class="form-check-label" for="actionSubtract">
+                                    Xuất hàng
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newStock"><strong>Số lượng:</strong></label>
+                            <input type="number" class="form-control" id="newStock"
+                                   name="newStock" min="0" value="0" required />
+                        </div>
+
+                        <div class="form-group mt-3">
+                            <button type="submit" class="btn primary-btn btn-block">
+                                <i class="fas fa-save"></i> Cập Nhật Tồn Kho
+                            </button>
+                            <a href="@Url.Action("StockManagement", "Book")"
+                               class="btn btn-secondary btn-block">
+                                <i class="fas fa-arrow-left"></i> Quay Lại
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

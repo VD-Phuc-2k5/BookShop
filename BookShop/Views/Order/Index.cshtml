@@ -1,0 +1,139 @@
+﻿@model List<BookShop.Models.Order>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản lý đơn hàng</h2>
+    </div>
+
+    <!-- Filter -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="form-inline">
+                <label class="mr-2">Lọc theo trạng thái:</label>
+                <select name="status" class="form-control mr-3" onchange="this.form.submit()">
+                    <option value="">Tất cả</option>
+                    <option value="Pending" @(ViewBag.Status == "Pending" ? "selected" : "")>Chờ xử lý</option>
+                    <option value="Processing" @(ViewBag.Status == "Processing" ? "selected" : "")>Đang xử lý</option>
+                    <option value="Shipped" @(ViewBag.Status == "Shipped" ? "selected" : "")>Đã giao</option>
+                    <option value="Delivered" @(ViewBag.Status == "Delivered" ? "selected" : "")>Hoàn thành</option>
+                    <option value="Cancelled" @(ViewBag.Status == "Cancelled" ? "selected" : "")>Đã hủy</option>
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="card">
+        <div class="card-body">
+            @if (Model.Count == 0)
+            {
+                <div class="alert alert-info">Không có đơn hàng nào.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Email</th>
+                                <th>SĐT</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày đặt</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model)
+                            {
+                                <tr>
+                                    <td><strong>@order.OrderCode</strong></td>
+                                    <td>@order.CustomerName</td>
+                                    <td>@order.CustomerEmail</td>
+                                    <td>@order.CustomerPhone</td>
+                                    <td class="text-danger"><strong>@order.TotalAmount.ToString("N0") đ</strong></td>
+                                    <td>
+                                        <select class="form-control form-control-sm status-select" data-order-id="@order.Id">
+                                            <option value="Pending" @(order.Status == "Pending" ? "selected" : "")>Chờ xử lý</option>
+                                            <option value="Processing" @(order.Status == "Processing" ? "selected" : "")>Đang xử lý</option>
+                                            <option value="Shipped" @(order.Status == "Shipped" ? "selected" : "")>Đã giao</option>
+                                            <option value="Delivered" @(order.Status == "Delivered" ? "selected" : "")>Hoàn thành</option>
+                                            <option value="Cancelled" @(order.Status == "Cancelled" ? "selected" : "")>Đã hủy</option>
+                                        </select>
+                                    </td>
+                                    <td>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        <a href="@Url.Action("OrderDetail", "Order", new { id = order.Id })" class="btn btn-sm btn-info" title="Xem chi tiết">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                if (ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link" href="@Url.Action("Index", new { page = i, status = ViewBag.Status })">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('.status-select').on('change', function () {
+            var orderId = $(this).data('order-id');
+            var newStatus = $(this).val();
+            var select = $(this);
+
+            if (!confirm('Bạn có chắc muốn thay đổi trạng thái đơn hàng?')) {
+                select.val(select.data('original-status'));
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("UpdateStatus", "Order")',
+                type: 'POST',
+                data: { id: orderId, status: newStatus },
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message);
+                        select.data('original-status', newStatus);
+                    } else {
+                        alert(response.message);
+                        select.val(select.data('original-status'));
+                    }
+                },
+                error: function () {
+                    alert('Có lỗi xảy ra!');
+                    select.val(select.data('original-status'));
+                }
+            });
+        });
+
+        // Lưu trạng thái ban đầu
+        $('.status-select').each(function () {
+            $(this).data('original-status', $(this).val());
+        });
+    });
+</script>

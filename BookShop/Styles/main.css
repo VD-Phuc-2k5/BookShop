@@ -1790,27 +1790,6 @@ footer {
     color: #212529;
 }
 
-.add-to-cart-btn {
-    width: 100%;
-    padding: 15px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.add-to-cart-btn:hover {
-    background-color: #0056b3;
-}
-
 .description-section {
     background-color: white;
     padding: 30px;
@@ -1861,9 +1840,9 @@ footer {
     transition: color 0.3s;
 }
 
-    .read-more-btn:hover {
-        color: #0056b3;
-    }
+.read-more-btn:hover {
+    color: #0056b3;
+}
 
 .related-section {
     margin-top: 60px;
@@ -1939,4 +1918,25 @@ footer {
 
 .dropdown-item:active {
     background: var(--green-color);
+}
+
+.dropdown-item.text-danger:active {
+    background: var(--white-color);
+}
+
+.toast-success {
+    background-color: #51a351 !important;
+}
+
+.toast-error {
+    background-color: #bd362f !important;
+}
+
+.toast-info {
+    background-color: #4facfe !important;
+}
+
+.toast-warning {
+    background-color: #ffd700 !important;
+    color: #333 !important;
 }

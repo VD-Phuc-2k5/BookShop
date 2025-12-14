@@ -14,5 +14,8 @@ namespace BookShop.Models
         public DbSet<Genre> genres { get; set; }
         public DbSet<Author> authors { get; set; }
         public DbSet<BookAuthor> bookAuthors { get; set; }
+        public DbSet<CartItem> CartItems { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderDetail> OrderDetails { get; set; }
     }
 }

@@ -1,0 +1,174 @@
+﻿@model BookShop.Models.Order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_RootLayout.cshtml";
+    var orderDetails = ViewBag.OrderDetails as List<BookShop.Models.OrderDetail>;
+}
+
+<style>
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-shipped {
+        background: #e7f1ff;
+        color: #084298;
+    }
+
+    .status-done {
+        background: #e6f4ea;
+        color: #137333;
+    }
+
+    .status-cancel {
+        background: #f8d7da;
+        color: #842029;
+    }
+</style>
+
+<div class="container py-4" style="margin-top: 100px;">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Chi tiết đơn hàng</h2>
+                <a href="@Url.Action("MyOrders", "Order")" class="btn btn-secondary">
+                    <i class="fa fa-arrow-left"></i> Quay lại
+                </a>
+            </div>
+
+            <!-- Thông tin đơn hàng -->
+            <div class="card mb-4">
+                <div class="card-header text-white" style="background: var(--green-color);">
+                    <h5 class="mb-0">
+                        <i class="fa fa-file-text"></i> Thông tin đơn hàng
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Ngày đặt:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</p>
+                            <p>
+                                <strong>Trạng thái:</strong>
+                                @switch (Model.Status)
+                                {
+                                    case "Pending":
+                                        <span class="status-pending rounded-4 px-3 py-2">
+                                            Chờ xử lý
+                                        </span>
+                                        break;
+
+                                    case "Shipped":
+                                        <span class="status-shipped rounded-4 px-3 py-2">
+                                            Đang giao
+                                        </span>
+                                        break;
+
+                                    case "Delivered":
+                                        <span class="status-done rounded-4 px-3 py-2">
+                                            Hoàn thành
+                                        </span>
+                                        break;
+
+                                    case "Cancelled":
+                                        <span class="status-cancel rounded-4 px-3 py-2">
+                                            Đã hủy
+                                        </span>
+                                        break;
+
+                                    default:
+                                        <span class="badge rounded-pill bg-secondary px-3 py-2">
+                                            @Model.Status
+                                        </span>
+                                        break;
+                                }
+
+                            </p>
+                            <p><strong>Tổng tiền:</strong> <span class="text-danger h5">@Model.TotalAmount.ToString("N0") đ</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Người nhận:</strong> @Model.CustomerName</p>
+                            <p><strong>Email:</strong> @Model.CustomerEmail</p>
+                            <p><strong>Số điện thoại:</strong> @Model.CustomerPhone</p>
+                            <p><strong>Địa chỉ giao hàng:</strong> @Model.ShippingAddress</p>
+                            @if (!string.IsNullOrEmpty(Model.Note))
+                            {
+                                <p><strong>Ghi chú:</strong> @Model.Note</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chi tiết sản phẩm -->
+            <div class="card">
+                <div class="card-header text-white" style="background: var(--green-color);">
+                    <h5 class="mb-0">
+                        <i class="fa fa-shopping-cart"></i> Sản phẩm đã đặt
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th class="text-center">Hình ảnh</th>
+                                    <th class="text-center">Sản phẩm</th>
+                                    <th class="text-center">Đơn giá</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-center">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (orderDetails != null && orderDetails.Any())
+                                {
+                                    foreach (var detail in orderDetails)
+                                    {
+                                        <tr>
+                                            <td class="text-center" valign="middle">
+                                                <img src="@Url.Content(detail.Book.CoverImageUrl)"
+                                                     alt="@detail.Book.Name"
+                                                     style="width: 60px; height: 80px; object-fit: cover;">
+                                            </td>
+                                            <td class="text-center" valign="middle">
+                                                <a href="@Url.Action("Detail", "Home", new { id = detail.BookId })">
+                                                    @detail.Book.Name
+                                                </a>
+                                            </td>
+                                            <td class="text-center" valign="middle">@detail.UnitPrice.ToString("N0") đ</td>
+                                            <td class="text-center" valign="middle">@detail.Quantity</td>
+                                            <td class="text-danger text-center" valign="middle"><strong>@((detail.UnitPrice * detail.Quantity).ToString("N0")) đ</strong></td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center">Không có sản phẩm nào</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-right"><strong>Tổng cộng:</strong></td>
+                                    <td class="text-danger text-center"><strong>@Model.TotalAmount.ToString("N0") đ</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hướng dẫn -->
+            <div class="alert alert-info mt-4">
+                <h5><i class="fa fa-info-circle"></i> Lưu ý</h5>
+                <ul class="mb-0">
+                    <li>Đơn hàng sẽ được xử lý trong vòng 24h (trừ ngày lễ, Tết)</li>
+                    <li>Quý khách vui lòng kiểm tra kỹ thông tin và sản phẩm khi nhận hàng</li>
+                    <li>Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ hotline: <strong>1900 xxxx</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

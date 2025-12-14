@@ -68,9 +68,18 @@
                                     </a>
                                 </li>
                             }
+
+                            if (User.IsInRole("Customer"))
+                            {
+                                <li>
+                                    <a class="dropdown-item" href="@Url.Action("MyOrders", "Order")">
+                                        Đơn hàng của tôi
+                                    </a>
+                                </li>
+                            }
                             <li>
                                 <a class="dropdown-item" href="@Url.Action("Index", "Profile")">
-                                   Profile
+                                    Profile
                                 </a>
                             </li>
                             <hr />
@@ -82,13 +91,17 @@
                         }
                     </ul>
                 </div>
-
-                <div id="cart" class="empty">
-                    <div class="header__nav__elementor--item notify" data-count="0">
-                        <i class="fas fa-shopping-cart mt-2 fs-3"></i>
-                    </div>
+                    @if (User.IsInRole("Customer"))
+                    {
+                        <div id="cart" class="empty">
+                            <div class="header__nav__elementor--item" data-count="0">
+                                <a href="@Url.Action("Index", "Cart")" class="p-0 d-block">
+                                    <i class="fas fa-shopping-cart mt-2 fs-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    }
                 </div>
-            </div>
         </nav>
     </header>
     <main class="container-fluid p-0">@RenderBody()</main>
@@ -216,10 +229,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script>
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-bottom-right",
+            "timeOut": "2500"
+        };
+
         const newestSwiper = new Swiper(".newestBookSwiper", {
             slidesPerView: 1,
             spaceBetween: 20,
-            loop: false,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            },
             navigation: {
                 nextEl: ".swiper-button-next",
                 prevEl: ".swiper-button-prev",
