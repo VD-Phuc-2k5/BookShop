@@ -5,7 +5,7 @@
 }
 
 <div class="container py-4" style="margin-top: 100px;">
-    <div class="row">
+    <div class="row mb-3">
         <div class="col-md-3">
             <div class="list-group">
                 <a href="@Url.Action("Index", "Profile")" class="list-group-item active border-0" style="background: var(--green-color);">
@@ -20,7 +20,7 @@
         <div class="col-md-9">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Thông tin cá nhân</h3>
+                    <h3 class="panel-title mt-3 mt-md-0">Thông tin cá nhân</h3>
                 </div>
                 <div class="panel-body">
                     @if (TempData["SuccessMessage"] != null)
@@ -44,14 +44,14 @@
                         @Html.AntiForgeryToken()
                         @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-                        <div class="form-group">
+                        <div class="form-group mb-2">
                             @Html.LabelFor(m => m.Email, new { @class = "col-md-3 control-label" })
                             <div class="col-md-9">
                                 <p class="form-control-static form-control">@Model.Email</p>
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group mb-2">
                             @Html.LabelFor(m => m.FullName, new { @class = "col-md-3 control-label" })
                             <div class="col-md-9">
                                 @Html.TextBoxFor(m => m.FullName, new { @class = "form-control" })
@@ -59,7 +59,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group mb-2">
                             @Html.LabelFor(m => m.PhoneNumber, new { @class = "col-md-3 control-label" })
                             <div class="col-md-9">
                                 @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "Nhập số điện thoại" })
@@ -67,7 +67,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group mb-2">
                             @Html.LabelFor(m => m.Address, new { @class = "col-md-3 control-label" })
                             <div class="col-md-9">
                                 @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = 3, placeholder = "Nhập địa chỉ" })
@@ -75,7 +75,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group mb-2">
                             <div class="col-md-offset-3 col-md-9">
                                 <button type="submit" class="btn btn-primary mt-2">
                                     <i class="glyphicon glyphicon-floppy-disk"></i> Lưu thay đổi
