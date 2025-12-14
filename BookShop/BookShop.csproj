@@ -152,7 +152,6 @@
     <Content Include="Images\Icons\logo.png" />
     <Content Include="Images\mentor-top-image.jpg" />
     <Content Include="Images\no-image.jpg" />
-    <Content Include="Modules\main.js" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />

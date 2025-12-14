@@ -8,6 +8,21 @@
      style="height: 100vh; display: flex; justify-content: center; align-items: center; margin-top: 94px; background: url('/Images/mentor-top-image.jpg')">
     @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "col-12 col-md-10 col-lg-5 shadow  p-4 rounded-3 border bg-white fade-in" }))
     {
+        if (ViewBag.RegisterStatus != null && ViewBag.RegisterStatus == false)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert" id="auto-alert">
+                Đăng ký không thành công!
+            </div>
+            <script>
+                setTimeout(() => {
+                    const alert = document.getElementById("auto-alert");
+                    if (alert) {
+                        alert.classList.remove("show");
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                }, 3000);
+            </script>
+        }
         <h2 class="text-center fw-bold mb-4">Đăng Ký</h2>
         <div class="row">
             <div class="col-12 col-md-6 mb-3">

@@ -304,7 +304,10 @@ namespace BookShop.Controllers
                 return View(oldBook);
             }
 
-            RemoveCoverImage(oldBook.CoverImageUrl);
+            if (newBook.CoverImageUrl != oldBook.CoverImageUrl)
+            {
+                RemoveCoverImage(oldBook.CoverImageUrl);
+            }
 
             oldBook.Name = newBook.Name;
             oldBook.Price = newBook.Price;

@@ -54,8 +54,13 @@ namespace BookShop.Controllers
                     var userIdentity = userManager.CreateIdentity(user, DefaultAuthenticationTypes.ApplicationCookie);
 
                     authenManager.SignIn(new AuthenticationProperties(), userIdentity);
+                    return RedirectToAction("Index", "Home");
                 }
-                return RedirectToAction("Index", "Home");
+                else
+                {
+                    ViewBag.RegisterStatus = false;
+                    return View();
+                }
             }
         }
 
