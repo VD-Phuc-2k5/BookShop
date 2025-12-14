@@ -3,7 +3,6 @@
     ViewBag.Title = "Register";
     Layout = "~/Views/Shared/_RootLayout.cshtml";
 }
-
 <div class="container-fluid"
      style="height: 100vh; display: flex; justify-content: center; align-items: center; margin-top: 94px; background: url('/Images/mentor-top-image.jpg')">
     @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "col-12 col-md-10 col-lg-5 shadow  p-4 rounded-3 border bg-white fade-in" }))
@@ -30,39 +29,88 @@
                 @Html.TextBoxFor(m => m.UserName, new { placeholder = "Nhập tên đăng nhập", @class = "form-control shadow-none" })
                 @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
             </div>
-
             <div class="col-12 col-md-6 mb-3">
                 @Html.LabelFor(m => m.Password, new { @class = "fw-bold mb-1" })
-                @Html.PasswordFor(m => m.Password, new { placeholder = "Nhập mật khẩu", @class = "form-control shadow-none" })
+                <div class="position-relative">
+                    @Html.PasswordFor(m => m.Password, new { placeholder = "Nhập mật khẩu", @class = "form-control shadow-none", id = "passwordField" })
+                    <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-decoration-none"
+                            id="togglePassword"
+                            style="border: none; background: none; padding: 0 12px; color: #111;">
+                        <i class="bi bi-eye-slash" id="eyeIcon"></i>
+                    </button>
+                </div>
                 @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
             </div>
-
             <div class="col-12 col-md-6 mb-3">
                 @Html.LabelFor(m => m.ConFirmPassword, new { @class = "fw-bold mb-1" })
-                @Html.PasswordFor(m => m.ConFirmPassword, new { placeholder = "Nhập mật khẩu xác nhận", @class = "form-control shadow-none" })
+                <div class="position-relative">
+                    @Html.PasswordFor(m => m.ConFirmPassword, new { placeholder = "Nhập mật khẩu xác nhận", @class = "form-control shadow-none", id = "confirmPasswordField" })
+                    <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-decoration-none"
+                            id="toggleConfirmPassword"
+                            style="border: none; background: none; padding: 0 12px; color: #111; ">
+                        <i class="bi bi-eye-slash" id="eyeIconConfirm"></i>
+                    </button>
+                </div>
                 @Html.ValidationMessageFor(m => m.ConFirmPassword, "", new { @class = "text-danger" })
             </div>
-
             <div class="col-12 col-md-6 mb-3">
                 @Html.LabelFor(m => m.Email, new { @class = "fw-bold mb-1" })
                 @Html.TextBoxFor(m => m.Email, new { placeholder = "Nhập email", @class = "form-control shadow-none" })
                 @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
             </div>
-
             <div class="col-12 col-md-6 mb-3">
                 @Html.LabelFor(m => m.PhoneNumber, new { @class = "fw-bold mb-1" })
                 @Html.TextBoxFor(m => m.PhoneNumber, new { placeholder = "Nhập số điện thoại", @class = "form-control shadow-none" })
                 @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
             </div>
-
             <div class="col-12 col-md-6 mb-3 fw-bold">
                 @Html.LabelFor(m => m.Address, new { @class = "fw-bold mb-1" })
                 @Html.TextBoxFor(m => m.Address, new { placeholder = "Nhập địa chỉ", @class = "form-control shadow-none" })
                 @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
             </div>
         </div>
-
         <button type="submit" class="btn btn-primary w-100">Đăng ký</button>
-
     }
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Toggle Password
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordField = document.getElementById('passwordField');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordField.type === 'password' ? 'text' : 'password';
+            passwordField.type = type;
+
+            if (type !== 'password') {
+                eyeIcon.classList.remove('bi-eye-slash');
+                eyeIcon.classList.add('bi-eye');
+            } else {
+                eyeIcon.classList.remove('bi-eye');
+                eyeIcon.classList.add('bi-eye-slash');
+            }
+        });
+
+        // Toggle Confirm Password
+        const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+        const confirmPasswordField = document.getElementById('confirmPasswordField');
+        const eyeIconConfirm = document.getElementById('eyeIconConfirm');
+
+        toggleConfirmPassword.addEventListener('click', function () {
+            const type = confirmPasswordField.type === 'password' ? 'text' : 'password';
+            confirmPasswordField.type = type;
+
+            if (type !== 'password') {
+                eyeIconConfirm.classList.remove('bi-eye-slash');
+                eyeIconConfirm.classList.add('bi-eye');
+            } else {
+                eyeIconConfirm.classList.remove('bi-eye');
+                eyeIconConfirm.classList.add('bi-eye-slash');
+            }
+        });
+    });
+</script>
