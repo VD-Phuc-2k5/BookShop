@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Web.Http;
 using System.Data.Entity;
 using BookShop.Models;
@@ -13,43 +11,59 @@ namespace BookShop.ApiControllers
     {
         private readonly BookShopDbContext db = new BookShopDbContext();
 
-        public List<Book> Get()
+        // GET api/books
+        public IHttpActionResult Get()
         {
-            List<Book> books = db.books
+            var books = db.books
                 .Include(b => b.Genre)
                 .Include(b => b.BookAuthors.Select(ba => ba.Author))
                 .ToList();
-            return books;
+
+            return Ok(books);
         }
 
         [HttpGet]
-        [Route("api/books/related/{bookId}/{genreId}")]
+        [Route("api/books/related/{bookId:int}/{genreId:int}")]
         public IHttpActionResult GetRelated(int bookId, int genreId)
         {
-            var relatedBooks = db.books
-                .Include(b => b.Genre)
-                .Include(b => b.BookAuthors.Select(ba => ba.Author))
-                .Where(b => b.GenreId == genreId && b.Id != bookId)
-                .OrderByDescending(b => b.Id)
-                .Take(4)
-                .ToList();
-            if (relatedBooks.Count < 4)
+            try
             {
-                var remainingCount = 4 - relatedBooks.Count;
-                var existingIds = relatedBooks.Select(b => b.Id).ToList();
-                existingIds.Add(bookId);
-
-                var otherBooks = db.books
+                var allBooks = db.books
                     .Include(b => b.Genre)
                     .Include(b => b.BookAuthors.Select(ba => ba.Author))
-                    .Where(b => !existingIds.Contains(b.Id))
-                    .OrderByDescending(b => b.Id)
-                    .Take(remainingCount)
+                    .Where(b => b.Id != bookId)
                     .ToList();
 
-                relatedBooks.AddRange(otherBooks);
+                if (!allBooks.Any())
+                    return Ok(new List<Book>());
+
+                var relatedBooks = allBooks
+                    .Where(b => b.GenreId == genreId)
+                    .OrderByDescending(b => b.Id)
+                    .Take(4)
+                    .ToList();
+
+                if (relatedBooks.Count < 4)
+                {
+                    var need = 4 - relatedBooks.Count;
+
+                    var randomBooks = allBooks
+                        .Where(b => b.GenreId != genreId &&
+                                    !relatedBooks.Select(x => x.Id).Contains(b.Id))
+                        .OrderBy(b => Guid.NewGuid())
+                        .Take(need)
+                        .ToList();
+
+                    relatedBooks.AddRange(randomBooks);
+                }
+
+                return Ok(relatedBooks);
             }
-            return Ok(relatedBooks);
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
         }
+
     }
 }
