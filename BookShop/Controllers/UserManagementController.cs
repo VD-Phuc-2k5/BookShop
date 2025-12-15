@@ -26,34 +26,6 @@ namespace BookShop.Controllers
 
         }
 
-        public ActionResult Create()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(AppUser model, string password)
-        {
-            if (ModelState.IsValid)
-            {
-                model.CreatedDate = DateTime.Now;
-
-                var result = userManager.Create(model, password);
-                if (result.Succeeded)
-                {
-                    return RedirectToAction("Index");
-                }
-                else
-                {
-                    foreach (var error in result.Errors)
-                    {
-                        ModelState.AddModelError("", error);
-                    }
-                }
-            }
-            return View(model);
-        }
         public ActionResult Edit(string id)
         {
             if (id == null) return new HttpStatusCodeResult(System.Net.HttpStatusCode.BadRequest);

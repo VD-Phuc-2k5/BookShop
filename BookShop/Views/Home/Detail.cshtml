@@ -126,21 +126,24 @@
     <!-- Description Section -->
     <section class="description-section" style="border: 1px solid #cecece;">
         <h2 class="description-title">Mô tả sản phẩm</h2>
-        <div class="description-text collapsed" id="descriptionText">
+        <div class="description-text collapsed" id="descriptionText" style="transition: height 0.3s ease-in-out;">
             @if (Model.Description.Any())
             {
                 @Html.Raw(Model.Description)
-                <button type="button" class="read-more-btn" id="readMoreBtn" onclick="toggleDescription()" style="color: var(--green-color);">
-                    <i class="fas fa-chevron-down"></i>
-                    <span>Xem thêm</span>
-                </button>
+
             }
             else
             {
                 <p>Không có mô tả cho sản phẩm này!</p>
             }
         </div>
-
+        @if (Model.Description.Any())
+        {
+            <button type="button" class="read-more-btn" id="readMoreBtn" onclick="toggleDescription()" style="color: var(--green-color);">
+                <i class="fas fa-chevron-down"></i>
+                <span>Xem thêm</span>
+            </button>
+        }
     </section>
 </div>
 

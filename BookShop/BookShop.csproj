@@ -396,7 +396,6 @@
     <Content Include="Views\OrderManagement\Delete.cshtml" />
     <Content Include="Views\AboutUs\Index.cshtml" />
     <Content Include="Views\UserManagement\Index.cshtml" />
-    <Content Include="Views\UserManagement\Create.cshtml" />
     <Content Include="Views\UserManagement\Edit.cshtml" />
     <Content Include="Views\UserManagement\Delete.cshtml" />
     <None Include="Web.Debug.config">
