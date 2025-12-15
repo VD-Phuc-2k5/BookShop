@@ -242,7 +242,7 @@
             },
             error: function() {
                 console.error('Không thể tải sản phẩm liên quan');
-                $('#related-products-container').html('<div class="col-12 text-center text-muted">Không thể tải sản phẩm liên quan</div>');
+                $('#related-products-container').html('<div style="border: 1px solid #ececec;" class="shadow-sm mb-3 rounded-2 col-12 py-4 text-center text-muted">Không tìm thấy sản phẩm liên quan</div>');
             }
         });
     }
@@ -252,7 +252,7 @@
         container.empty();
 
         if (books.length === 0) {
-            container.html('<div class="col-12 text-center text-muted">Không có sản phẩm liên quan</div>');
+            container.html('<div class="col-12 text-center text-muted">Không tìm thấy sản phẩm liên quan</div>');
             return;
         }
 
